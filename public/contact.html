@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us · Pathan Invitations</title>
+  <meta name="description" content="Contact Pathan Invitations on WhatsApp +91 70394 69780 or hello@pathaninvitations.com for digital wedding invitation orders, custom video requests, and support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><div class="monogram">PI</div><span class="brand-name">Pathan Invitations</span></a>
+      <nav class="nav-links">
+        <a href="index.html#templates">Templates</a>
+        <a href="cards-mockup.html">13-Card Gallery</a>
+        <a href="make.html">Try Your Names</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" class="btn-ghost">← Home</a>
+        <a href="make.html" class="btn-pill">Try Free <span class="arrow-circle">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="wrap">
+      <div class="sec-kicker">Direct Studio Support</div>
+      <h1>Contact <em>Pathan Invitations</em></h1>
+      <div class="legal-meta">Personal guidance in English, हिन्दी, मराठी &amp; اردو · Replies fast on WhatsApp</div>
+      <div class="legal-nav-pills">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund &amp; Cancellation</a>
+        <a href="contact.html" class="active">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="legal-wrap">
+    <div class="legal-card">
+      <div class="contact-cards">
+        <div class="contact-box">
+          <small>WhatsApp Order Desk</small>
+          <strong>+91 70394 69780</strong>
+          <span>Fastest response for design advice, custom songs, edits &amp; link activation</span>
+        </div>
+        <div class="contact-box">
+          <small>Support Email</small>
+          <strong>hello@pathaninvitations.com</strong>
+          <span>Order confirmations, invoice requests, privacy &amp; refund queries</span>
+        </div>
+        <div class="contact-box">
+          <small>Studio Hours</small>
+          <strong>Mon – Sat · 10:00 AM – 9:00 PM IST</strong>
+          <span>Same-day draft activation for urgent wedding dates</span>
+        </div>
+        <div class="contact-box">
+          <small>Location &amp; Social</small>
+          <strong>Mumbai, Maharashtra, India</strong>
+          <span>Instagram: @pathaninvitations · Serving families worldwide</span>
+        </div>
+      </div>
+
+      <div>
+        <h2>Send a Quick Inquiry</h2>
+        <p style="margin-bottom:14px;">Tell us your wedding date, number of functions, or template name and jump directly into WhatsApp chat.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+          <input id="cName" type="text" placeholder="Your Name" style="background:var(--esp-0);border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px;color:#fff;font-size:14px;outline:none;" />
+          <input id="cDate" type="text" placeholder="Wedding / Event Date" style="background:var(--esp-0);border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px;color:#fff;font-size:14px;outline:none;" />
+        </div>
+        <textarea id="cMsg" rows="3" placeholder="Message (e.g. Interested in Shubh Vivah Film for 2 functions in Hindi...)" style="width:100%;background:var(--esp-0);border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px;color:#fff;font-size:14px;outline:none;margin-bottom:14px;font-family:inherit;"></textarea>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button onclick="sendContactWa()" class="btn-wa" style="padding:12px 22px;font-weight:600;">Chat on WhatsApp (+91 70394 69780) ↗</button>
+          <a href="make.html" class="btn-pill" style="padding:12px 20px;">Try Your Names Live →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mini-footer">
+    <div class="mini-footer-inner">
+      <span>© 2026 Pathan Invitations · Mumbai, India</span>
+      <div class="mini-footer-links">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refunds</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/templates.js?v=17"></script>
+  <script>
+    function sendContactWa() {
+      const name = document.getElementById('cName').value.trim() || 'Guest';
+      const date = document.getElementById('cDate').value.trim();
+      const msg = document.getElementById('cMsg').value.trim() || 'I would like to know more about Pathan Invitations.';
+      const full = `Assalamu Alaikum / Namaste Pathan Invitations!\nName: ${name}${date ? `\nEvent Date: ${date}` : ''}\nMessage: ${msg}`;
+      window.open(window.buildWhatsAppUrl(full), '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>

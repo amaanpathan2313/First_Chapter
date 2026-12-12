@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try Your Names &amp; Send on WhatsApp · Pathan Invitations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .make-hero {
+      padding: 40px 0 24px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(171, 104, 131, 0.22), transparent 68%);
+    }
+
+    /* 2-Step Progress Bar */
+    .stepper {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      background: rgba(20, 14, 25, 0.55);
+      color: var(--on-dark-soft);
+    }
+    .step-pill.active {
+      border-color: var(--gold-foil);
+      background: rgba(171, 104, 131, 0.26);
+      color: #fff;
+      font-weight: 500;
+    }
+    .step-pill.done {
+      border-color: rgba(122, 226, 169, 0.5);
+      color: #7ae2a9;
+    }
+
+    .make-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 34px;
+      align-items: start;
+      padding: 12px 0 80px;
+    }
+    .panel {
+      background: rgba(41, 28, 51, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+    }
+    .panel-title {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-foil);
+      margin: 20px 0 12px;
+    }
+    .panel-title:first-child { margin-top: 0; }
+
+    /* Template Picker Strip */
+    .tpl-picker {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tpl-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      aspect-ratio: 9 / 13;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 6px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .tpl-thumb:hover { transform: translateY(-2px); }
+    .tpl-thumb.active { border-color: var(--gold-foil); box-shadow: 0 0 0 3px rgba(232, 199, 147, 0.22); }
+    .tpl-thumb small {
+      font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #1a0d16; background: var(--gold-foil); padding: 2px 6px; border-radius: 999px;
+    }
+    .tpl-thumb span {
+      width: 100%;
+      font-size: 10px;
+      font-weight: 500;
+      color: #fff;
+      background: rgba(16, 8, 20, 0.82);
+      padding: 3px 5px;
+      border-radius: 7px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; color: var(--on-dark-soft); }
+    .field input, .field select {
+      background: var(--esp-0);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold-foil); }
+
+    .lang-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lang-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      color: var(--on-dark-soft);
+    }
+    .lang-btn.active { background: var(--pill-bg); color: var(--esp-0); font-weight: 600; border-color: transparent; }
+
+    .pkg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .pkg-box {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(20, 14, 25, 0.55);
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .pkg-box.active { border-color: var(--gold-foil); background: rgba(171, 104, 131, 0.24); }
+    .pkg-box strong { display: block; color: #fff; font-size: 17px; margin: 2px 0; }
+    .pkg-box span { font-size: 11.5px; color: var(--on-dark-soft); }
+
+    .fn-box {
+      background: rgba(20, 14, 25, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .fn-head { font-size: 12px; font-weight: 600; color: var(--gold-hi); margin-bottom: 10px; }
+
+    /* Sticky Phone Preview */
+    .preview-sticky { position: sticky; top: 82px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .preview-frame-shell {
+      width: 340px;
+      max-width: 100%;
+      height: 620px;
+      border-radius: 36px;
+      padding: 10px;
+      background: linear-gradient(155deg, #4b355c, #150e1c);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+    }
+    .preview-iframe { width: 100%; height: 100%; border: none; border-radius: 26px; background: #140e19; }
+    .toast { font-size: 12.5px; color: #7ae2a9; min-height: 18px; text-align: center; }
+
+    /* WhatsApp Order Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(10, 6, 15, 0.88);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .pay-modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--esp-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+    }
+    .pay-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+    .pay-summary {
+      background: rgba(20, 14, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 14px 0 16px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pay-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pay-row.total { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; font-size: 16px; color: #fff; font-weight: 600; }
+
+    .unlocked-link-box {
+      background: var(--esp-0);
+      border: 1px solid rgba(232, 199, 147, 0.4);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 11.5px;
+      color: var(--gold-foil);
+      word-break: break-all;
+      margin: 14px 0;
+      max-height: 82px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 960px) {
+      .make-layout { grid-template-columns: 1fr; }
+      .preview-sticky { position: static; }
+      .tpl-picker { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .form-grid, .pkg-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="monogram">PI</div>
+        <span class="brand-name">Pathan Invitations</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#templates">Templates</a>
+        <a href="cards-mockup.html">Card Gallery</a>
+        <a href="make.html" class="active">Try Your Names</a>
+        <a href="index.html#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" class="btn-ghost">← Storefront</a>
+        <a id="topWaBtn" target="_blank" class="btn-wa" style="padding:8px 16px;">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="make-hero">
+    <div class="wrap">
+      <div class="sec-kicker">Try Free · Send on WhatsApp</div>
+      <h1 class="sec-title">Try With Your Names &amp; <em>Send on WhatsApp</em></h1>
+      <p class="sec-desc">Pick a design, enter your couple names and 1–3 functions below to preview live for free — then tap <strong>Send Order on WhatsApp</strong> to confirm directly with us (+91 70394 69780).</p>
+      <div class="stepper">
+        <span class="step-pill active" id="st1">1. Try Your Names &amp; Preview</span>
+        <span class="step-pill" id="st2">2. Send Details on WhatsApp</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wide make-layout">
+    <!-- Left: Full Customer Details Form -->
+    <div class="panel">
+      <div class="panel-title">1. Choose Your Card Design</div>
+      <div class="tpl-picker" id="tplPicker"></div>
+
+      <div class="panel-title">2. Choose Default Language &amp; Background Song</div>
+      <div class="lang-row" id="langRow">
+        <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+        <button class="lang-btn" onclick="setLang('hi', this)" style="font-family:var(--font-dev)">हिन्दी</button>
+        <button class="lang-btn" onclick="setLang('mr', this)" style="font-family:var(--font-dev)">मराठी</button>
+        <button class="lang-btn" onclick="setLang('ur', this)" style="font-family:var(--font-urdu)">اردو</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 22px;">
+        <button class="lang-btn active" data-music="wedding" onclick="setMusicPref('wedding', this)">♪ Wedding Song (Default)</button>
+        <button class="lang-btn" data-music="custom" onclick="setMusicPref('custom', this)">♪ Request Custom Song on WhatsApp</button>
+        <button class="lang-btn" data-music="off" onclick="setMusicPref('off', this)">Muted on Open</button>
+        <button type="button" id="previewAudioBtn" class="btn-ghost" style="padding:7px 14px;font-size:12px;" onclick="togglePreviewSong()">▶ Listen to Wedding Song</button>
+        <audio id="makeSongPreview" src="assets/wedding-song.mp3" loop preload="metadata"></audio>
+      </div>
+
+      <div class="panel-title">3. Couple, Countdown &amp; Your RSVP WhatsApp</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Partner 1 / Child Name</label>
+          <input id="inpA" type="text" oninput="scheduleUpdate()" />
+        </div>
+        <div class="field">
+          <label>Partner 2 / Occasion</label>
+          <input id="inpB" type="text" oninput="scheduleUpdate()" />
+        </div>
+        <div class="field">
+          <label>Wedding Countdown Date</label>
+          <input id="inpTarget" type="datetime-local" value="2027-02-14T19:30" oninput="scheduleUpdate()" />
+        </div>
+        <div class="field">
+          <label>Your WhatsApp Number (for guest RSVPs)</label>
+          <input id="inpRsvp" type="text" placeholder="e.g. 919876543210" oninput="scheduleUpdate()" />
+        </div>
+        <div class="field full">
+          <label>Custom Parents' / Family Blessing Note (optional)</label>
+          <input id="inpNote" type="text" placeholder="e.g. Mrs. & Mr. Pathan cordially invite you..." oninput="scheduleUpdate()" />
+        </div>
+      </div>
+
+      <div class="panel-title">4. Select Package &amp; Fill Function Details</div>
+      <div class="pkg-row" id="pkgRow"></div>
+      <div id="fnContainer"></div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
+        <button id="sendWaOrderBtn" class="btn-wa" style="flex:1;padding:15px 22px;font-size:15px;font-weight:600;justify-content:center;" onclick="submitOrderOnWhatsApp()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Send on WhatsApp (<span id="payBtnPrice">₹499</span>) →
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Sticky Live Interactive Phone Preview -->
+    <div class="preview-sticky">
+      <div class="preview-frame-shell">
+        <iframe id="livePreviewFrame" class="preview-iframe" title="Live Invitation Preview"></iframe>
+      </div>
+      <div style="font-size:12px;color:var(--on-dark-soft);text-align:center;max-width:320px;">
+        Live free preview — send your details on WhatsApp (+91 70394 69780) and we will unlock your watermark-free short link!
+      </div>
+      <div class="toast" id="toastMsg"></div>
+    </div>
+  </main>
+
+  <!-- WhatsApp Order Confirmation Modal -->
+  <div class="modal-backdrop" id="waModal" onclick="if(event.target===this) closeWaModal()">
+    <div class="pay-modal">
+      <button class="pay-close" onclick="closeWaModal()">✕</button>
+      <div class="sec-kicker" style="color:#7ae2a9;margin-bottom:4px;">Draft Saved · Ready to Send</div>
+      <h3 style="font-size:24px;font-weight:500;color:#fff;margin-bottom:6px;">Send Details on WhatsApp</h3>
+      <p style="font-size:13px;color:var(--on-dark-soft);">
+        We saved your draft preview! Tap below to send your customized details directly to <strong>Pathan Invitations (+91 70394 69780)</strong> on WhatsApp so we can finalize &amp; activate your short link.
+      </p>
+
+      <div class="pay-summary" id="waOrderSummary"></div>
+
+      <div class="unlocked-link-box" id="draftLinkText"></div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a id="directWaSendBtn" target="_blank" class="btn-wa" style="width:100%;padding:14px;font-size:14.5px;font-weight:600;justify-content:center;">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Send Details on WhatsApp Now ↗
+        </a>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn-ghost" onclick="copyDraftSummary()">Copy Draft Link</button>
+          <a id="previewDraftBtn" target="_blank" class="btn-ghost">Open Preview ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mini-footer">
+    <div class="mini-footer-inner">
+      <span>© 2026 Pathan Invitations · WhatsApp +91 70394 69780</span>
+      <div class="mini-footer-links">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refunds</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/templates.js?v=17"></script>
+  <script>
+    const { escapeHtml, encodePayload } = window.PATHAN_UTILS;
+    const urlP = new URLSearchParams(window.location.search);
+    let selectedTpl = window.PATHAN_TEMPLATES.find(t => t.id === urlP.get('id')) || window.PATHAN_TEMPLATES[0];
+    let selectedLang = selectedTpl.defaultLang || 'en';
+    let selectedMusic = 'wedding';
+    let selectedPkg = window.PATHAN_CONFIG.packages[0];
+    let fnData = [];
+    let debounceTimer = null;
+
+    document.getElementById('topWaBtn').href = window.buildWhatsAppUrl('Hi Pathan Invitations! I am customizing my wedding invitation on your website.');
+
+    function renderPicker() {
+      document.getElementById('tplPicker').innerHTML = window.PATHAN_TEMPLATES.map(t => `
+        <button class="tpl-thumb ${t.id === selectedTpl.id ? 'active' : ''}" style="background-image:url('${t.img}')" onclick="selectTemplate('${t.id}')">
+          ${t.introVideo ? '<small>VIDEO</small>' : '<span></span>'}
+          <span>${t.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderPackages() {
+      document.getElementById('pkgRow').innerHTML = window.PATHAN_CONFIG.packages.map(p => `
+        <button class="pkg-box ${p.id === selectedPkg.id ? 'active' : ''}" onclick="selectPkg('${p.id}')">
+          <span>${p.short}</span>
+          <strong>${p.price}</strong>
+          <span><s>${p.oldPrice}</s></span>
+        </button>
+      `).join('');
+      document.getElementById('payBtnPrice').textContent = selectedPkg.price;
+    }
+
+    function renderFunctionsForm() {
+      const count = selectedPkg.count;
+      while (fnData.length < count) {
+        fnData.push({ t: `Function ${fnData.length + 1}`, d: '15 Feb 2027', tm: '7:30 PM', v: 'Venue, City' });
+      }
+      document.getElementById('fnContainer').innerHTML = fnData.slice(0, count).map((fn, i) => `
+        <div class="fn-box">
+          <div class="fn-head">Function ${i + 1} Details</div>
+          <div class="form-grid">
+            <div class="field"><label>Function Name</label><input value="${escapeHtml(fn.t)}" oninput="fnData[${i}].t=this.value;scheduleUpdate()" /></div>
+            <div class="field"><label>Date</label><input value="${escapeHtml(fn.d)}" oninput="fnData[${i}].d=this.value;scheduleUpdate()" /></div>
+            <div class="field"><label>Time</label><input value="${escapeHtml(fn.tm)}" oninput="fnData[${i}].tm=this.value;scheduleUpdate()" /></div>
+            <div class="field"><label>Venue &amp; City</label><input value="${escapeHtml(fn.v)}" oninput="fnData[${i}].v=this.value;scheduleUpdate()" /></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function fillDefaultsFromTemplate() {
+      document.getElementById('inpA').value = selectedTpl.partnerA;
+      document.getElementById('inpB').value = selectedTpl.partnerB;
+      document.getElementById('inpNote').value = '';
+      fnData = selectedTpl.functions.map(f => ({ t: f.title, d: f.date, tm: f.time, v: f.venue }));
+      renderFunctionsForm();
+    }
+
+    function selectTemplate(id) {
+      selectedTpl = window.PATHAN_TEMPLATES.find(t => t.id === id) || window.PATHAN_TEMPLATES[0];
+      fillDefaultsFromTemplate();
+      renderPicker();
+      updateLiveIframe();
+    }
+
+    function setLang(code, btn) {
+      selectedLang = code;
+      document.querySelectorAll('#langRow .lang-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateLiveIframe();
+    }
+
+    function setMusicPref(mode, btn) {
+      selectedMusic = mode;
+      document.querySelectorAll('[data-music]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateLiveIframe();
+    }
+
+    function togglePreviewSong() {
+      const a = document.getElementById('makeSongPreview');
+      const btn = document.getElementById('previewAudioBtn');
+      if (!a) return;
+      if (a.paused) {
+        a.volume = 0.65;
+        a.play().then(() => { btn.textContent = '❚❚ Pause Wedding Song'; }).catch(() => {});
+      } else {
+        a.pause();
+        btn.textContent = '▶ Listen to Wedding Song';
+      }
+    }
+
+    function selectPkg(id) {
+      selectedPkg = window.PATHAN_CONFIG.packages.find(p => p.id === id) || window.PATHAN_CONFIG.packages[0];
+      renderPackages();
+      renderFunctionsForm();
+      updateLiveIframe();
+    }
+
+    function getCustomerPayload() {
+      const activeFns = fnData.slice(0, selectedPkg.count);
+      const obj = {
+        id: selectedTpl.id,
+        a: document.getElementById('inpA').value.trim() || selectedTpl.partnerA,
+        b: document.getElementById('inpB').value.trim() || selectedTpl.partnerB,
+        lang: selectedLang,
+        music: selectedMusic,
+        date: activeFns[0]?.d || selectedTpl.dateDisplay,
+        time: activeFns[0]?.tm || selectedTpl.timeDisplay,
+        venue: activeFns[0]?.v || selectedTpl.venue,
+        fns: activeFns,
+        paid: false
+      };
+      const note = document.getElementById('inpNote').value.trim();
+      if (note) obj.note = note;
+      const rsvp = document.getElementById('inpRsvp').value.replace(/[^\d]/g, '');
+      if (rsvp) obj.rsvp = rsvp;
+      const targetVal = document.getElementById('inpTarget').value;
+      if (targetVal) obj.target = targetVal + ':00+05:30';
+      return obj;
+    }
+
+    function updateLiveIframe() {
+      const draftData = encodePayload(getCustomerPayload());
+      document.getElementById('livePreviewFrame').src = `invite.html?data=${draftData}&embed=1&open=1`;
+    }
+
+    function scheduleUpdate() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(updateLiveIframe, 380);
+    }
+
+    async function submitOrderOnWhatsApp() {
+      const btn = document.getElementById('sendWaOrderBtn');
+      btn.disabled = true;
+      const prevHtml = btn.innerHTML;
+      btn.textContent = 'Preparing WhatsApp Order...';
+
+      const basePayload = getCustomerPayload();
+      let relUrl = '';
+      let fullUrl = '';
+
+      try {
+        const res = await fetch('/api/invites', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            ...basePayload,
+            pkgLabel: selectedPkg.label,
+            pkgPrice: selectedPkg.price,
+            utr: ''
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          relUrl = data.url;
+          fullUrl = new URL(relUrl, window.location.href).href;
+        }
+      } catch (e) {}
+
+      if (!fullUrl) {
+        const draftData = encodePayload(basePayload);
+        relUrl = `invite.html?data=${draftData}`;
+        fullUrl = new URL(relUrl, window.location.href).href;
+      }
+
+      const fnLines = basePayload.fns.map((f, i) => `${i + 1}. ${f.t}: ${f.d} · ${f.tm} (${f.v})`).join('\n');
+      const titleName = selectedTpl.category === 'Birthday' ? `${basePayload.a} ${basePayload.b}` : `${basePayload.a} & ${basePayload.b}`;
+      const waMessage =
+`Assalamu Alaikum / Namaste Pathan Invitations!
+I tried my names on your website and would like to order this invitation:
+
+• Design: ${selectedTpl.name}
+• Package: ${selectedPkg.label} (${selectedPkg.price})
+• Language: ${selectedLang.toUpperCase()}
+• Music: ${selectedMusic === 'off' ? 'Muted on Open' : selectedMusic === 'custom' ? 'Custom Song (sending song next)' : 'Signature Wedding Song (Default)'}
+• Couple / Title: ${titleName}${basePayload.rsvp ? `\n• Guest RSVP WhatsApp: +${basePayload.rsvp}` : ''}${basePayload.note ? `\n• Blessing Note: ${basePayload.note}` : ''}
+
+Functions:
+${fnLines}
+
+Draft Preview Link:
+${fullUrl}
+
+Please let me know the payment steps to unlock my final watermark-free invitation!`;
+
+      const waUrl = window.buildWhatsAppUrl(waMessage);
+
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+
+      document.getElementById('waOrderSummary').innerHTML = `
+        <div class="pay-row"><span>Template</span><strong>${escapeHtml(selectedTpl.name)}</strong></div>
+        <div class="pay-row"><span>Couple / Title</span><strong>${escapeHtml(titleName)}</strong></div>
+        <div class="pay-row"><span>Package</span><strong>${escapeHtml(selectedPkg.label)}</strong></div>
+        <div class="pay-row total"><span>Package Price</span><span style="color:var(--gold-foil)">${escapeHtml(selectedPkg.price)}</span></div>
+      `;
+      document.getElementById('draftLinkText').textContent = fullUrl;
+      document.getElementById('previewDraftBtn').href = relUrl;
+      document.getElementById('directWaSendBtn').href = waUrl;
+      document.getElementById('st1').className = 'step-pill done';
+      document.getElementById('st2').className = 'step-pill active';
+      document.getElementById('waModal').classList.add('open');
+
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    function closeWaModal() {
+      document.getElementById('waModal').classList.remove('open');
+    }
+
+    function copyDraftSummary() {
+      const txt = document.getElementById('draftLinkText').textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const el = document.getElementById('toastMsg');
+        el.textContent = '✓ Draft preview link copied!';
+        setTimeout(() => el.textContent = '', 3000);
+      });
+    }
+
+    fillDefaultsFromTemplate();
+    renderPicker();
+    renderPackages();
+    updateLiveIframe();
+  </script>
+</body>
+</html>

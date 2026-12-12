@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathan Invitations · Digital Web Wedding Invitations</title>
+  <meta name="description" content="Luxury digital web wedding invitations in English, Hindi, Marathi & Urdu. 13 bespoke animated templates with 3D reveals, music, countdown, venue maps & WhatsApp RSVP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="/assets/lottie/lottie.min.js"></script>
+  <style>
+    .ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* Full-viewport Falling Cherry Blossoms Canvas */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Hero + 3D Staggered Auto-Cycling Phone Trio */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 74% 58% at 50% 0%, rgba(171, 104, 131, 0.34), transparent 68%),
+        radial-gradient(circle at 86% 24%, rgba(224, 185, 201, 0.16), transparent 38%),
+        linear-gradient(180deg, var(--esp-2) 0%, var(--esp-1) 100%);
+      padding: 64px 0 92px;
+      overflow: hidden;
+    }
+
+    /* Painterly Botanical Corner Blossom Sprays (Canvas) */
+    .hero-bough-canvas {
+      position: absolute;
+      top: -6px;
+      width: min(26vw, 370px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+    }
+    .hero-bough-canvas.left { left: -12px; transform-origin: 0 0; animation: boughSway 7s ease-in-out infinite alternate; }
+    .hero-bough-canvas.right { right: -12px; transform-origin: 100% 0; animation: boughSwayR 8.2s ease-in-out infinite alternate; }
+    @keyframes boughSway { 0% { transform: rotate(0deg); } 100% { transform: rotate(2.1deg); } }
+    @keyframes boughSwayR { 0% { transform: scaleX(-1) rotate(0deg); } 100% { transform: scaleX(-1) rotate(2.1deg); } }
+
+    .hero-top { text-align: center; max-width: 780px; margin: 0 auto 44px; position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Jost', var(--font-sans);
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-hi); border: 1px solid var(--border);
+      background: rgba(52, 36, 65, 0.58); padding: 6px 16px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(36px, 5.4vw, 68px); font-weight: 400; line-height: 1.05; letter-spacing: -0.025em; color: #fff; margin-bottom: 18px; }
+    .hero h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--gold-hi); font-size: 1.1em; }
+    .hero-sub { font-size: 16.5px; color: var(--on-dark-soft); max-width: 610px; margin: 0 auto 26px; }
+    .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+    .trust-row {
+      display: flex; align-items: center; justify-content: center; gap: 14px 24px; flex-wrap: wrap;
+      font-family: var(--font-serif); font-size: 18px; color: #fff;
+    }
+    .trust-row span + span::before { content: "•"; margin-right: 24px; color: var(--gold-hi); opacity: 0.7; }
+
+    /* 3D Hero Phone Stage (perspective 1400px, rotateY +-24deg) */
+    .prow {
+      position: relative;
+      height: 550px;
+      perspective: 1400px;
+      perspective-origin: 50% 42%;
+      margin: 0 auto;
+      max-width: 980px;
+      z-index: 3;
+    }
+    .ht-floor {
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      transform: translateX(-50%);
+      width: min(1040px, 94%);
+      height: 58px;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(240, 170, 195, 0.4), transparent 70%);
+      pointer-events: none;
+    }
+    .ht-floor::after {
+      content: "";
+      position: absolute;
+      left: 8%; right: 8%; top: 50%; height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(250, 205, 220, 0.92) 30%, #ffe6ee 50%, rgba(250, 205, 220, 0.92) 70%, transparent);
+      box-shadow: 0 0 18px 4px rgba(240, 160, 190, 0.52);
+    }
+    .hphone {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 268px;
+      height: 512px;
+      border-radius: 36px;
+      padding: 8px;
+      background: linear-gradient(140deg, #f6e3bc 0%, #b48d5c 22%, #7a5a3a 45%, #d9bb86 62%, #8e6a43 82%, #e8cf9e 100%);
+      box-shadow: 0 42px 78px -28px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 240, 210, 0.55);
+      transition: transform 1.05s cubic-bezier(.22, .8, .24, 1), filter 0.8s ease;
+      cursor: pointer;
+    }
+    .hphone.ht-c {
+      transform: translateX(-50%) translateY(0) scale(1) rotateY(0deg);
+      z-index: 4;
+      filter: brightness(1);
+      animation: floatBob 5.8s ease-in-out infinite;
+    }
+    .hphone.ht-l {
+      transform: translateX(calc(-50% - 266px)) translateY(38px) scale(0.83) rotateY(24deg);
+      z-index: 2;
+      filter: brightness(0.78) saturate(0.92);
+    }
+    .hphone.ht-r {
+      transform: translateX(calc(-50% + 266px)) translateY(38px) scale(0.83) rotateY(-24deg);
+      z-index: 2;
+      filter: brightness(0.78) saturate(0.92);
+    }
+    .hphone:not(.ht-c):hover { filter: brightness(0.94); }
+    @keyframes floatBob {
+      0%, 100% { transform: translateX(-50%) translateY(0px); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+    .hphone-scr {
+      width: 100%; height: 100%; border-radius: 28px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px 14px 18px; text-align: center;
+      position: relative; background: #0f0812;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
+    }
+    .hphone-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      transition: transform 6s ease-out, opacity 1.1s ease;
+      z-index: 0;
+    }
+    .hphone-bg.open { transform: scale(1.04); }
+    .hphone.ht-c .hphone-bg.open { animation: kenBurnsBg 10s ease-in-out infinite alternate; }
+    .hphone-bg.doors { opacity: 0; transform: scale(1.08); }
+    .hphone.is-doors .hphone-bg.doors { opacity: 1; transform: scale(1.01); }
+    .hphone-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(16, 8, 18, 0.16) 0%, rgba(16, 8, 18, 0.25) 45%, rgba(16, 8, 18, 0.72) 100%);
+    }
+    @keyframes kenBurnsBg {
+      0% { transform: scale(1.02) translateY(0); }
+      100% { transform: scale(1.13) translateY(-6px); }
+    }
+    .hphone-scr::before {
+      content: ""; position: absolute; inset: 9px;
+      border-radius: 140px 140px 18px 18px;
+      border: 1px solid rgba(232, 199, 147, 0.5);
+      pointer-events: none; z-index: 2;
+    }
+    .hphone-scr::after {
+      content: ""; position: absolute; inset: -40%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 236, 196, 0.2) 50%, transparent 58%);
+      transform: translateX(-75%);
+      animation: foilSweep 5.2s ease-in-out infinite;
+      pointer-events: none; z-index: 3;
+    }
+    @keyframes foilSweep {
+      0%, 24% { transform: translateX(-75%); }
+      58%, 100% { transform: translateX(75%); }
+    }
+    .isl { position: relative; z-index: 4; width: 76px; height: 18px; background: #09050d; border-radius: 999px; margin: 0 auto 8px; }
+    .arch-frame { position: relative; z-index: 4; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; padding: 10px 8px 14px; }
+    .arch-script { font-family: var(--font-serif); font-style: italic; font-size: 13.5px; color: var(--gold-foil); }
+    .arch-couple {
+      font-family: 'Great Vibes', var(--font-serif); font-size: 40px; line-height: 1.02; font-weight: 400;
+      color: #fff6e6; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.78));
+    }
+    .arch-couple span { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--gold-foil); margin: 0 3px; }
+    .arch-date { font-family: var(--font-caps); font-size: 10px; letter-spacing: 0.2em; color: var(--cream-2); margin-top: 2px; }
+    .arch-cta {
+      margin-top: 8px; font-family: 'Jost', var(--font-sans); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(250, 237, 242, 0.44);
+      color: #fff; background: rgba(16, 8, 20, 0.56); backdrop-filter: blur(6px);
+    }
+    .phone-label { position: relative; z-index: 4; font-family: 'Jost', var(--font-sans); font-size: 10.5px; letter-spacing: 0.08em; color: var(--cream); display: flex; justify-content: space-between; opacity: 0.92; padding: 0 4px; }
+
+    /* Marquee */
+    .marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--esp-0); overflow: hidden; padding: 16px 0; }
+    .marquee-track { display: flex; gap: 44px; width: max-content; animation: marquee 28s linear infinite; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-hi); }
+    .marquee-track span::after { content: "✦"; margin-left: 44px; opacity: 0.45; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ================================================================
+       STUDIO CSS-3D HINGED PALACE GATEFOLD & WAX SEAL REVEAL (#unfold)
+       Replaces geometric Three.js boxes with authentic layered artwork
+       ================================================================ */
+    .unfold-sec { background: linear-gradient(180deg, var(--esp-1), var(--esp-2)); }
+    .unfold-grid { display: grid; grid-template-columns: 0.92fr 1.28fr; gap: 44px; align-items: center; }
+    .unfold-steps { display: flex; flex-direction: column; gap: 12px; }
+    .unfold-step { padding: 18px 20px; border-radius: 18px; border: 1px solid var(--border); background: rgba(20, 14, 25, 0.45); transition: all 0.3s; text-align: left; }
+    .unfold-step.active { border-color: var(--gold-foil); background: rgba(52, 36, 65, 0.78); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
+    .unfold-step small { font-family: var(--font-caps); color: var(--gold-foil); letter-spacing: 0.16em; font-size: 10.5px; }
+    .unfold-step h4 { color: #fff; font-size: 16.5px; font-weight: 500; margin: 4px 0; }
+    .unfold-step p { color: var(--on-dark-soft); font-size: 13.5px; }
+
+    .fd-stage {
+      background: radial-gradient(circle at 50% 44%, rgba(171, 104, 131, 0.24), rgba(16, 9, 22, 0.96));
+      border: 1px solid var(--border-strong); border-radius: 28px; padding: 26px 24px 28px;
+      display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 525px; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .stage-hint {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 8;
+      font-family: 'Jost', var(--font-sans); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-foil); background: rgba(16, 9, 22, 0.78); white-space: nowrap;
+      border: 1px solid rgba(232, 199, 147, 0.32); padding: 4px 12px; border-radius: 999px;
+      pointer-events: none;
+    }
+    #unfoldLottieBurst {
+      position: absolute; left: 50%; top: 46%; width: 320px; height: 320px;
+      transform: translate(-50%, -50%); pointer-events: none; z-index: 7;
+    }
+
+    /* Interactive 3D Hinged Gatefold Diorama */
+    .folio-viewport {
+      width: 100%; height: 380px;
+      perspective: 1800px; perspective-origin: 50% 46%;
+      display: grid; place-items: center;
+      cursor: pointer; position: relative; z-index: 4;
+    }
+    .folio-rig {
+      position: relative;
+      width: 242px; height: 348px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 5deg)) rotateY(var(--ry, -8deg));
+      transition: transform 0.16s ease-out;
+    }
+    .folio-sheen {
+      position: absolute; inset: 0; border-radius: 20px; pointer-events: none; z-index: 10;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 40%), rgba(255, 240, 210, 0.26), transparent 58%);
+      mix-blend-mode: screen; opacity: 0.85;
+    }
+
+    /* Inner Center Palace Card (State 1 & 2 reveal) */
+    .folio-core {
+      position: absolute; inset: 0; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(18, 9, 18, 0.14), rgba(18, 9, 18, 0.68)), url('assets/darbar.jpg') center/cover no-repeat;
+      border: 1.5px solid rgba(232, 199, 147, 0.72);
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(232, 199, 147, 0.16);
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 20px 16px; text-align: center;
+      transform: translateZ(2px);
+      transition: transform 0.9s cubic-bezier(.22, 1, .36, 1), box-shadow 0.9s;
+      overflow: hidden;
+    }
+    .folio-core-kicker { font-family: var(--font-caps); font-size: 8px; letter-spacing: 0.16em; color: var(--gold-foil); text-transform: uppercase; white-space: nowrap; }
+    .folio-core-names { font-family: 'Great Vibes', var(--font-serif); font-size: 36px; line-height: 1.04; color: #fff8ea; margin: 4px 0; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85); }
+    .folio-core-date { font-family: var(--font-caps); font-size: 9px; letter-spacing: 0.15em; color: var(--cream); white-space: nowrap; }
+
+    /* Side Triptych Spread Cards (Slide out in State 2: "Every detail, side by side") */
+    .folio-wing {
+      position: absolute; top: 12px; bottom: 12px; width: 204px;
+      border-radius: 18px;
+      border: 1px solid rgba(232, 199, 147, 0.56);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      padding: 18px 14px;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center;
+      opacity: 0; pointer-events: none;
+      transition: transform 1.05s cubic-bezier(.22, 1, .36, 1), opacity 0.6s ease;
+    }
+    .folio-wing.left {
+      left: 19px;
+      background: linear-gradient(180deg, rgba(18, 9, 18, 0.15), rgba(18, 9, 18, 0.78)), url('assets/darbar-venue.jpg') center/cover no-repeat;
+      transform: translateX(0) translateZ(-10px) scale(0.86) rotateY(14deg);
+    }
+    .folio-wing.right {
+      left: 19px;
+      background: linear-gradient(180deg, rgba(18, 9, 18, 0.15), rgba(18, 9, 18, 0.78)), url('assets/darbar-events.jpg') center/cover no-repeat;
+      transform: translateX(0) translateZ(-10px) scale(0.86) rotateY(-14deg);
+    }
+    .folio-wing small { font-family: var(--font-caps); font-size: 8.5px; letter-spacing: 0.2em; color: var(--gold-foil); text-transform: uppercase; }
+    .folio-wing strong { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 500; margin-top: 2px; }
+    .folio-wing span { font-size: 11px; color: var(--cream-2); opacity: 0.88; }
+
+    /* Hinged Left & Right Carved Mughal Double Doors (Swing open in State 1) */
+    .folio-door {
+      position: absolute; top: 0; bottom: 0; width: 50%;
+      background-image: url('assets/darbar-doors.jpg');
+      background-size: 200% 100%;
+      border: 1px solid rgba(232, 199, 147, 0.65);
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+      transition: transform 1.15s cubic-bezier(.22, 1, .36, 1), opacity 0.75s ease;
+      z-index: 6;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+    .folio-door.left {
+      left: 0; background-position: left center;
+      border-radius: 20px 0 0 20px; transform-origin: left center;
+      transform: translateZ(14px) rotateY(0deg);
+    }
+    .folio-door.right {
+      right: 0; background-position: right center;
+      border-radius: 0 20px 20px 0; transform-origin: right center;
+      transform: translateZ(14px) rotateY(0deg);
+    }
+    .folio-door::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(16, 8, 16, 0.1), rgba(16, 8, 16, 0.4));
+    }
+
+    /* Embossed 3D Wax Seal on Closed Doors */
+    .folio-seal {
+      position: absolute; left: 50%; top: 52%;
+      transform: translate(-50%, -50%) translateZ(28px);
+      width: 66px; height: 66px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #f4d394, #9b6427 72%, #593511 100%);
+      border: 2px solid rgba(255, 244, 218, 0.75);
+      display: grid; place-items: center;
+      font-family: var(--font-caps); font-size: 20px; font-weight: 600; color: #2b1608;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.68), inset 0 2px 6px rgba(255, 248, 224, 0.5);
+      z-index: 8; pointer-events: none;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    /* State Transitions */
+    .folio-rig.st-1 .folio-seal { opacity: 0; transform: translate(-50%, -50%) translateZ(40px) scale(1.25); }
+    .folio-rig.st-1 .folio-door.left { transform: translateZ(14px) rotateY(-128deg); opacity: 0.92; }
+    .folio-rig.st-1 .folio-door.right { transform: translateZ(14px) rotateY(128deg); opacity: 0.92; }
+    .folio-rig.st-1 .folio-core { transform: translateZ(26px) scale(1.03); }
+
+    .folio-rig.st-2 .folio-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    .folio-rig.st-2 .folio-door { opacity: 0; pointer-events: none; }
+    .folio-rig.st-2 .folio-door.left { transform: translateZ(14px) rotateY(-150deg); }
+    .folio-rig.st-2 .folio-door.right { transform: translateZ(14px) rotateY(150deg); }
+    .folio-rig.st-2 .folio-core { transform: translateZ(34px) scale(1.04); z-index: 5; }
+    .folio-rig.st-2 .folio-wing { opacity: 1; }
+    .folio-rig.st-2 .folio-wing.left { transform: translateX(-182px) translateZ(10px) scale(0.95) rotateY(16deg); }
+    .folio-rig.st-2 .folio-wing.right { transform: translateX(182px) translateZ(10px) scale(0.95) rotateY(-16deg); }
+
+    .fd-floor {
+      height: 18px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(224, 185, 201, 0.34), transparent 72%);
+      transition: width 0.7s ease, opacity 0.7s ease;
+    }
+
+    /* Interactive 3D Cylinder Design Dial (#designs) */
+    .dial-sec { background: var(--esp-0); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 0 70px; overflow: hidden; }
+    .ht-ring {
+      position: relative; height: 490px; perspective: 2200px; perspective-origin: 50% 40%;
+      cursor: grab; user-select: none; touch-action: pan-y;
+    }
+    .ht-ring.drag { cursor: grabbing; }
+    .rg { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+    .rc {
+      position: absolute; left: -95px; top: -175px; width: 190px; height: 350px;
+      border-radius: 26px; overflow: hidden; background-size: cover; background-position: center;
+      border: 1.5px solid rgba(232, 199, 147, 0.36); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
+      backface-visibility: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 14px 12px; text-align: left; transition: box-shadow 0.25s;
+    }
+    .rc::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 42%, rgba(14, 8, 20, 0.94) 100%); }
+    .rc:hover { box-shadow: 0 0 0 2px rgba(247, 213, 223, 0.7), 0 26px 56px rgba(0, 0, 0, 0.8); }
+    .rc-info { position: relative; z-index: 2; }
+    .rc-info strong { display: block; color: #fff; font-size: 14.5px; }
+    .rc-info span { font-size: 10.5px; color: var(--gold-foil); display: block; margin-top: 2px; }
+
+    /* Catalog (#templates) with Splaying Dual Mini-Phones */
+    .catalog-layout { display: grid; grid-template-columns: 245px 1fr; gap: 32px; align-items: start; }
+    .sidebar { position: sticky; top: 84px; background: rgba(41, 28, 51, 0.56); border: 1px solid var(--border); border-radius: 20px; padding: 22px 18px; }
+    .sidebar-title { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-hi); margin-bottom: 12px; }
+    .search-input, .sort-select { width: 100%; background: var(--esp-0); border: 1px solid var(--border); color: #fff; padding: 10px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 14px; outline: none; }
+    .filter-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .filter-btn { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 11px; font-size: 13.5px; color: var(--on-dark-soft); transition: all 0.2s; }
+    .filter-btn:hover { background: rgba(224, 185, 201, 0.08); color: #fff; }
+    .filter-btn.active { background: var(--pill-bg); color: var(--esp-0); font-weight: 600; }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card { background: rgba(41, 28, 51, 0.52); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s ease, border-color 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-5px); border-color: var(--border-strong); box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45); }
+    .card-visual { height: 266px; position: relative; display: flex; align-items: center; justify-content: center; padding: 18px; overflow: hidden; cursor: pointer; }
+    .card-bg-blur { position: absolute; inset: -14px; background-size: cover; background-position: center; filter: blur(18px) brightness(0.6) saturate(1.3); transform: scale(1.08); transition: transform 0.5s ease; z-index: 0; }
+    .card:hover .card-bg-blur { transform: scale(1.18) rotate(2deg); }
+    .card-badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; z-index: 3; pointer-events: none; }
+    .mini-phones { display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+    .mini-phone {
+      width: 114px; height: 202px; border-radius: 18px; border: 1.5px solid rgba(232, 199, 147, 0.45);
+      padding: 14px 8px 34px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65); transition: transform 0.4s cubic-bezier(.22, 1, .36, 1), filter 0.3s;
+      background-size: cover; background-position: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .mini-phone.back { transform: translateX(-10px) rotate(-6deg) scale(0.93); filter: brightness(0.84); justify-content: center; padding-bottom: 14px; }
+    .mini-phone.front { transform: translateX(-10px) rotate(4deg); z-index: 2; }
+    .card:hover .mini-phone.back { transform: translateX(-22px) rotate(-10deg) scale(0.93); filter: brightness(1); }
+    .card:hover .mini-phone.front { transform: translateX(4px) rotate(6deg) scale(1.05); }
+    .mini-names { font-family: 'Great Vibes', var(--font-serif); font-size: 21px; color: #fff8ea; line-height: 1.04; }
+    .mini-sub { font-family: var(--font-caps); font-size: 7.5px; letter-spacing: 0.08em; color: rgba(255, 243, 220, 0.9); margin-top: 3px; text-transform: uppercase; white-space: nowrap; }
+    .demo-overlay-btn { position: absolute; bottom: 12px; z-index: 4; background: rgba(255, 255, 255, 0.95); color: var(--esp-0); font-size: 11.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38); display: inline-flex; align-items: center; gap: 5px; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .card-title { font-size: 17px; font-weight: 500; color: #fff; }
+    .card-price { font-size: 14px; font-weight: 600; color: var(--gold-hi); white-space: nowrap; }
+    .card-price s { font-size: 11.5px; color: var(--on-dark-soft); font-weight: 400; margin-right: 4px; }
+    .card-anim-tag { font-size: 11.5px; color: var(--gold-foil); margin-bottom: 6px; }
+    .card-desc { font-size: 13px; color: var(--on-dark-soft); margin-bottom: 14px; flex: 1; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card-btn { padding: 9px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; text-align: center; transition: all 0.2s; }
+    .card-btn.outline { border: 1px solid var(--border-strong); color: var(--cream); }
+    .card-btn.outline:hover { background: rgba(224, 185, 201, 0.12); }
+    .card-btn.solid { background: var(--pill-bg); color: var(--esp-0); }
+    .card-btn.solid:hover { background: #fff; }
+
+    /* Comparison Table */
+    .compare-sec { background: var(--esp-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .compare-table { max-width: 820px; margin: 0 auto; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; background: rgba(20, 14, 25, 0.55); }
+    .compare-row { display: grid; grid-template-columns: 1.8fr 1fr 1fr; padding: 15px 22px; border-bottom: 1px solid var(--border); align-items: center; font-size: 14px; }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row.head { background: rgba(52, 36, 65, 0.72); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-hi); }
+    .col-c { text-align: center; }
+    .yes { color: #7ae2a9; font-weight: 600; }
+    .no { color: rgba(243, 226, 233, 0.35); }
+
+    /* Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .step-card { background: rgba(41, 28, 51, 0.48); border: 1px solid var(--border); border-radius: 22px; padding: 28px 24px; }
+    .step-num { font-family: var(--font-caps); font-size: 28px; color: var(--gold-hi); margin-bottom: 12px; }
+    .step-card h3 { font-size: 18px; font-weight: 500; color: #fff; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--on-dark-soft); }
+
+    /* Fanned 5-Card Instagram/WhatsApp Testimonials Carousel (#reviews) */
+    .fan-stage {
+      position: relative; height: 370px; max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .fan-card {
+      position: absolute; width: 390px; max-width: 88vw; background: #1a1122;
+      border: 1px solid var(--border-strong); border-radius: 24px; padding: 22px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.58);
+      transition: transform 0.55s cubic-bezier(.22, 1, .36, 1), opacity 0.5s, filter 0.5s;
+      cursor: pointer;
+    }
+    .fan-card.pos-0 { transform: translateX(0) scale(1) rotate(0deg); z-index: 5; opacity: 1; filter: none; }
+    .fan-card.pos-l1 { transform: translateX(-330px) scale(0.86) rotate(-3.5deg); z-index: 3; opacity: 0.85; filter: brightness(0.7); }
+    .fan-card.pos-r1 { transform: translateX(330px) scale(0.86) rotate(3.5deg); z-index: 3; opacity: 0.85; filter: brightness(0.7); }
+    .fan-card.pos-l2 { transform: translateX(-560px) scale(0.72) rotate(-6.5deg); z-index: 1; opacity: 0.42; filter: brightness(0.5) blur(1px); }
+    .fan-card.pos-r2 { transform: translateX(560px) scale(0.72) rotate(6.5deg); z-index: 1; opacity: 0.42; filter: brightness(0.5) blur(1px); }
+    .fan-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; }
+    .fan-bubble { background: rgba(31, 122, 77, 0.2); border: 1px solid rgba(31, 122, 77, 0.4); border-radius: 16px 16px 16px 4px; padding: 16px; font-size: 14px; color: var(--cream); line-height: 1.6; margin-bottom: 14px; }
+    .fan-foot { font-size: 12px; color: var(--gold-foil); display: flex; justify-content: space-between; }
+    .fan-nav { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+
+    /* Two-Layer Cursor-Tilt + Sheen + 3D Flip FAQ Cards (#faq) */
+    .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; perspective: 1400px; }
+    .faq-card { height: 224px; cursor: pointer; perspective: 1200px; }
+    .faq-tilt {
+      width: 100%; height: 100%; transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.14s ease-out; position: relative; border-radius: 22px;
+    }
+    .faq-tilt::after {
+      content: ""; position: absolute; inset: 0; border-radius: 22px;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 238, 246, 0.2), transparent 55%);
+      opacity: var(--gl, 0); pointer-events: none; z-index: 5; transition: opacity 0.25s;
+    }
+    .faq-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(.22, 1, .36, 1); transform-style: preserve-3d; }
+    .faq-card.flipped .faq-inner { transform: rotateY(180deg); }
+    .faq-face {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 22px;
+      border: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      transform-style: preserve-3d;
+    }
+    .faq-front { background: linear-gradient(155deg, rgba(52, 36, 65, 0.72), rgba(26, 17, 34, 0.85)); }
+    .faq-num { font-family: var(--font-serif); font-size: 32px; color: rgba(232, 199, 147, 0.35); transform: translateZ(34px); line-height: 1; }
+    .faq-front h4 { font-size: 16px; font-weight: 500; color: #fff; transform: translateZ(26px); }
+    .faq-front span { font-size: 11px; color: var(--gold-hi); letter-spacing: 0.1em; text-transform: uppercase; }
+    .faq-back { background: var(--pill-bg); color: var(--esp-0); transform: rotateY(180deg); font-size: 13.5px; justify-content: center; line-height: 1.6; }
+
+    /* Footer 3D Dotted Globe */
+    .globe-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    #globeCanvas { width: 176px; height: 176px; cursor: grab; touch-action: none; }
+    #globeCanvas:active { cursor: grabbing; }
+    .globe-hint { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-hi); }
+
+    /* Detail Modal */
+    .detail-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(12, 7, 16, 0.86); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .detail-backdrop.open { display: flex; }
+    .detail-box { width: 100%; max-width: 1040px; max-height: 92vh; overflow-y: auto; background: var(--esp-2); border: 1px solid var(--border-strong); border-radius: 28px; padding: 30px; position: relative; box-shadow: 0 32px 85px rgba(0, 0, 0, 0.72); }
+    .detail-close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 18px; display: grid; place-items: center; }
+    .detail-grid { display: grid; grid-template-columns: 330px 1fr; gap: 34px; align-items: start; }
+    .detail-phone-shell { width: 320px; height: 590px; border-radius: 36px; padding: 10px; background: #140e19; border: 1.5px solid var(--border-strong); margin: 0 auto; }
+    .detail-iframe { width: 100%; height: 100%; border: none; border-radius: 26px; background: #140e19; }
+    .pkg-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 20px; }
+    .pkg-card { padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: rgba(20, 14, 25, 0.55); text-align: left; }
+    .pkg-card.active { border-color: var(--gold-foil); background: rgba(171, 104, 131, 0.24); }
+    .pkg-card strong { display: block; color: #fff; font-size: 16px; }
+    .pkg-card span { font-size: 11.5px; color: var(--on-dark-soft); }
+    .meta-table { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12.5px; color: var(--on-dark-soft); }
+    .meta-table strong { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-hi); }
+
+    @media (max-width: 980px) {
+      .catalog-layout, .unfold-grid, .detail-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid, .faq-grid { grid-template-columns: 1fr; }
+      .hphone.ht-l, .hphone.ht-r { display: none; }
+      .folio-rig.st-2 .folio-wing.left { transform: translateX(-115px) translateZ(10px) scale(0.84) rotateY(16deg); }
+      .folio-rig.st-2 .folio-wing.right { transform: translateX(115px) translateZ(10px) scale(0.84) rotateY(-16deg); }
+    }
+    @media (max-width: 600px) {
+      .catalog-grid, .pkg-options, .meta-table { grid-template-columns: 1fr; }
+      .detail-phone-shell { width: 100%; height: 520px; }
+      .hero-bough-canvas { width: 42vw; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-viewport HTML5 Canvas Falling Cherry Blossoms -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <div class="monogram">PI</div>
+        <span class="brand-name">Pathan Invitations</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#unfold">Features</a>
+        <a href="#designs">3D Dial</a>
+        <a href="#templates">Templates</a>
+        <a href="cards-mockup.html">13-Card Gallery</a>
+        <a href="#reviews">Testimonials</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a href="make.html" class="btn-ghost">Try it free</a>
+        <a href="make.html" class="btn-pill">Send on WhatsApp <span class="arrow-circle">→</span></a>
+        <button class="hamburger" onclick="document.getElementById('mobileDrawer').classList.add('open')" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="brand-name">Pathan Invitations</span>
+        <button onclick="closeDrawer()" style="font-size:20px;">✕</button>
+      </div>
+      <div class="drawer-links">
+        <a href="#unfold" onclick="closeDrawer()">3D Unfold</a>
+        <a href="#designs" onclick="closeDrawer()">3D Design Dial</a>
+        <a href="#templates" onclick="closeDrawer()">Templates (13)</a>
+        <a href="cards-mockup.html">13-Card Gallery</a>
+        <a href="make.html">Try It Free Customizer</a>
+        <a href="#reviews" onclick="closeDrawer()">Testimonials</a>
+        <a href="#faq" onclick="closeDrawer()">FAQs</a>
+        <a id="drawerWa" target="_blank" class="btn-wa" style="margin-top:8px;">WhatsApp +91 70394 69780</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single-Line Promo Banner -->
+  <div class="promo-bar">
+    <div class="wax-seal">PI</div>
+    <span>1 Function <s>₹1,999</s> <strong>₹499</strong></span>
+    <span class="promo-divider">·</span>
+    <span>2 Functions <s>₹3,499</s> <strong>₹899</strong></span>
+    <span class="promo-divider">·</span>
+    <span>All 3 Functions <s>₹4,999</s> <strong>₹1,499</strong></span>
+    <span class="promo-divider">·</span>
+    <span>EN · हिन्दी · मराठी · اردو</span>
+  </div>
+
+  <!-- Hero with Painterly Canvas Blossom Boughs & 3D Auto-Cycling Phone Trio -->
+  <section class="hero">
+    <canvas id="boughL" class="hero-bough-canvas left" width="420" height="300" aria-hidden="true"></canvas>
+    <canvas id="boughR" class="hero-bough-canvas right" width="420" height="300" aria-hidden="true"></canvas>
+
+    <div class="wide">
+      <div class="hero-top">
+        <div class="eyebrow">Digital Web Invitations · Made in India for Families Everywhere</div>
+        <h1>Wedding invitations that <em>open like a door.</em></h1>
+        <p class="hero-sub">
+          13 bespoke animated web &amp; video wedding invitations shared in one WhatsApp link — crafted in English, Hindi, Marathi &amp; Urdu with your song, countdown, venue maps, and instant RSVP.
+        </p>
+        <div class="hero-ctas">
+          <a href="#templates" class="btn-pill">Select your template <span class="arrow-circle">↓</span></a>
+          <a href="make.html" class="btn-ghost">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+            Try free with your names
+          </a>
+        </div>
+        <div class="trust-row">
+          <span>Try free before you pay</span>
+          <span>No app for guests</span>
+          <span>English, हिन्दी, मराठी &amp; اردو</span>
+        </div>
+      </div>
+
+      <div class="prow" id="heroProw">
+        <div class="ht-floor"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>13 Unique Opening Animations</span><span>Full-Screen AI Wedding Film</span><span>Opens on Any Phone</span>
+      <span>English · हिन्दी · मराठी · اردو</span><span>Try Free &amp; Send on WhatsApp</span><span>Google Maps &amp; RSVP</span>
+      <span>13 Unique Opening Animations</span><span>Full-Screen AI Wedding Film</span><span>Opens on Any Phone</span>
+      <span>English · हिन्दी · मराठी · اردو</span><span>Try Free &amp; Send on WhatsApp</span><span>Google Maps &amp; RSVP</span>
+    </div>
+  </div>
+
+  <!-- Studio CSS 3D Hinged Gatefold & Wax-Seal Reveal (#unfold) -->
+  <section class="sec-pad unfold-sec" id="unfold">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">The Invitation</div>
+        <h2 class="sec-title">Your invitation, <em>unfolded.</em></h2>
+        <p class="sec-desc">Experience the three tactile moments guests see when opening your WhatsApp wedding link.</p>
+      </div>
+      <div class="unfold-grid">
+        <div class="unfold-steps">
+          <button class="unfold-step active" onclick="setUnfold(0)"><small>01 · CLOSED</small><h4>Carved Doors &amp; Wax Seal</h4><p>Guests open your short link to your bespoke door cover sealed with your gold monogram.</p></button>
+          <button class="unfold-step" onclick="setUnfold(1)"><small>02 · OPENING</small><h4>3D Doors Part &amp; Foil Shimmers</h4><p>Hinged palace doors swing open in 3D as gold filigree sparks and your wedding song begins.</p></button>
+          <button class="unfold-step" onclick="setUnfold(2)"><small>03 · OPEN</small><h4>Every Detail, Side by Side</h4><p>Your couple card, multi-function programme, countdown, venue map, and WhatsApp RSVP.</p></button>
+        </div>
+        <div class="fd-stage">
+          <div class="stage-hint">Move cursor to tilt · Tap to unfold</div>
+          <div id="unfoldLottieBurst" aria-hidden="true"></div>
+          <div class="folio-viewport" id="folioViewport" onclick="nextUnfold()">
+            <div class="folio-rig" id="folioRig">
+              <div class="folio-wing left">
+                <small>Save the Date</small>
+                <strong>22 Jan 2027</strong>
+                <span>Taj Lands End · Map &amp; RSVP</span>
+              </div>
+              <div class="folio-wing right">
+                <small>3 Functions</small>
+                <strong>Mehendi · Nikah · Walima</strong>
+                <span>One-tap WhatsApp RSVP</span>
+              </div>
+              <div class="folio-core">
+                <div class="folio-core-kicker">Bismillah · Shadi Ka Dawat-Nama</div>
+                <div class="folio-core-names">Zain &amp; Mahnoor</div>
+                <div class="folio-core-date">22 JANUARY 2027 · MUMBAI</div>
+              </div>
+              <div class="folio-door left"></div>
+              <div class="folio-door right"></div>
+              <div class="folio-seal">PI</div>
+              <div class="folio-sheen"></div>
+            </div>
+          </div>
+          <div class="fd-floor" id="fdFloor" style="width:42%;opacity:0.6;"></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative;z-index:6;">
+            <button class="btn-pill" id="unfoldBtn" onclick="nextUnfold()">Unfold it →</button>
+            <a href="invite.html?id=darbar" class="btn-ghost">Open full live demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Cylinder Design Dial (#designs) -->
+  <section class="dial-sec" id="designs">
+    <div class="wrap" style="text-align:center;margin-bottom:14px;">
+      <div class="sec-kicker">Drag to Turn · Tap Any Card to Open Live</div>
+      <h2 class="sec-title" style="margin-bottom:6px;">All 13 <em>Bespoke Designs</em> in 3D</h2>
+    </div>
+    <div class="ht-ring" id="htRing">
+      <div class="rg" id="rgCylinder"></div>
+    </div>
+  </section>
+
+  <!-- 12-Template Catalog (#templates) -->
+  <section class="sec-pad" id="templates">
+    <div class="wide">
+      <div class="sec-head">
+        <div class="sec-kicker">Collection · 13 Unique Signature Designs</div>
+        <h2 class="sec-title">Digital Web <em>Wedding Invitations</em></h2>
+        <p class="sec-desc">Includes our new AI Wedding Film alongside Nikah, Marathi Lagna, Hindu Vivah, Modern Luxury receptions, and Kids' Birthdays — each with English, हिन्दी, मराठी &amp; اردو toggle.</p>
+      </div>
+      <div class="catalog-layout">
+        <aside class="sidebar">
+          <div class="sidebar-title">Filter Designs</div>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search designs..." oninput="renderCatalog()" />
+          <select class="sort-select" id="sortSelect" onchange="renderCatalog()">
+            <option value="featured">Sort: Featured</option>
+            <option value="new">Sort: New designs first</option>
+            <option value="name">Sort: Name (A–Z)</option>
+          </select>
+          <div class="filter-list" id="filterList"></div>
+          <a href="cards-mockup.html" class="btn-ghost" style="width:100%;font-size:12px;padding:8px 10px;">View 13-Card Gallery</a>
+        </aside>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="sec-pad compare-sec" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Why Pathan Invitations</div>
+        <h2 class="sec-title">More Than a <em>Picture on WhatsApp</em></h2>
+        <p class="sec-desc">Static PDFs and forwarded images get lost in chats. A live web invitation opens like a royal keepsake.</p>
+      </div>
+      <div class="compare-table">
+        <div class="compare-row head"><div>Feature</div><div class="col-c">Pathan Invitations (9/9)</div><div class="col-c">Other E-Cards (2/9)</div></div>
+        <div class="compare-row"><div>12 unique 3D opening animations</div><div class="col-c yes">✓ Yes</div><div class="col-c no">✕ No</div></div>
+        <div class="compare-row"><div>English, Hindi, Marathi &amp; Urdu toggle</div><div class="col-c yes">✓ Yes</div><div class="col-c no">✕ Single language</div></div>
+        <div class="compare-row"><div>Live countdown &amp; multi-function tabs</div><div class="col-c yes">✓ Yes</div><div class="col-c no">✕ Separate images</div></div>
+        <div class="compare-row"><div>One-tap Google Maps directions</div><div class="col-c yes">✓ Yes</div><div class="col-c no">✕ No</div></div>
+        <div class="compare-row"><div>Direct WhatsApp RSVP button</div><div class="col-c yes">✓ Yes</div><div class="col-c no">✕ No</div></div>
+        <div class="compare-row"><div>Your custom wedding song</div><div class="col-c yes">✓ Yes</div><div class="col-c yes">✓ Sometimes</div></div>
+        <div class="compare-row"><div>Clean short link (/i/couple-name)</div><div class="col-c yes">✓ Yes</div><div class="col-c no">✕ No</div></div>
+        <div class="compare-row"><div>Zero app download for guests</div><div class="col-c yes">✓ Opens in browser</div><div class="col-c yes">✓ Yes</div></div>
+        <div class="compare-row"><div>Try free with your names before paying</div><div class="col-c yes">✓ Yes</div><div class="col-c no">✕ Pay upfront</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Studio -->
+  <section class="sec-pad" id="studio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Simple WhatsApp Booking</div>
+        <h2 class="sec-title">Try Free, <em>Send on WhatsApp</em></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">01</div><h3>Try Free With Your Names</h3><p>Explore all 13 bespoke designs, enter your couple names and 1–3 wedding functions, and preview live in 4 languages.</p></div>
+        <div class="step-card"><div class="step-num">02</div><h3>Send Details on WhatsApp</h3><p>Click Send on WhatsApp — your draft preview, chosen package, dates, and venues open pre-filled directly to +91 70394 69780.</p></div>
+        <div class="step-card"><div class="step-num">03</div><h3>Confirm &amp; Unlock Short Link</h3><p>Once confirmed on WhatsApp, we unlock your clean watermark-free short link (/i/your-names) to share with guests.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fanned 5-Card Instagram/WhatsApp Testimonials Carousel (#reviews) -->
+  <section class="sec-pad" id="reviews" style="background:var(--esp-2);border-top:1px solid var(--border);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Loved by Families Across India</div>
+        <h2 class="sec-title">Real WhatsApp <em>Reviews</em></h2>
+      </div>
+      <div class="fan-stage" id="fanStage"></div>
+      <div class="fan-nav">
+        <button class="btn-ghost" onclick="shiftFan(-1)">← Prev</button>
+        <button class="btn-ghost" onclick="shiftFan(1)">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-Layer Cursor-Tilt + 3D Flip FAQ Cards (#faq) -->
+  <section class="sec-pad" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Questions Answered</div>
+        <h2 class="sec-title">Tap a card to <em>turn it over</em></h2>
+      </div>
+      <div class="faq-grid" id="faqGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer with Interactive 3D Dotted India Globe -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="prefooter">
+        <h2>Still deciding? Ask us anything.</h2>
+        <p>We reply personally on WhatsApp — tell us your wedding date and we'll recommend the perfect design.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a id="footerWaBtn" target="_blank" class="btn-wa">Chat on WhatsApp</a>
+          <a href="make.html" class="btn-pill">Try a design free</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px;"><div class="monogram">PI</div><span class="brand-name">Pathan Invitations</span></div>
+          <p style="font-size:13.5px;color:var(--on-dark-soft);max-width:290px;">Luxury digital web invitations crafted in India for Nikah, Hindu Vivah, Marathi Lagna, receptions, and birthdays.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="#unfold">3D Unfold</a></li>
+            <li><a href="#designs">3D Design Dial</a></li>
+            <li><a href="#templates">Templates (13)</a></li>
+            <li><a href="cards-mockup.html">13-Card Gallery</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Talk to us</h5>
+          <ul>
+            <li>WhatsApp: +91 70394 69780</li>
+            <li>Instagram: @pathaninvitations</li>
+            <li>Email: hello@pathaninvitations.com</li>
+            <li>Hours: Mon–Sat · 10 am – 9 pm IST</li>
+            <li><a href="contact.html" style="color:var(--gold-foil);">Contact &amp; Support Page →</a></li>
+          </ul>
+        </div>
+        <div class="globe-wrap">
+          <canvas id="globeCanvas" width="352" height="352"></canvas>
+          <div class="globe-hint">Drag to spin · India &amp; Worldwide</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Pathan Invitations. All prices in Indian Rupees (₹ INR).</span>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refund.html">Refunds</a>
+          <a href="contact.html">Contact</a>
+          <a href="#top" style="color:var(--gold-hi);">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="siteSong" src="assets/wedding-song.mp3" loop preload="metadata"></audio>
+  <button id="floatingMusicBtn" class="floating-music" onclick="toggleSiteMusic()">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    <span id="musicBtnText">Play Wedding Song ♪</span>
+  </button>
+  <a id="floatingWaBtn" target="_blank" class="btn-wa floating-wa">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    Ask us
+  </a>
+
+  <!-- Full Template Detail Modal with Live Embedded Interactive Demo -->
+  <div class="detail-backdrop" id="detailModal" onclick="if(event.target===this) closeDetail()">
+    <div class="detail-box">
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-phone-shell">
+            <iframe id="detailIframe" class="detail-iframe" title="Live Interactive Demo"></iframe>
+          </div>
+          <div style="text-align:center;margin-top:10px;display:flex;justify-content:center;gap:12px;font-size:12px;">
+            <span style="color:var(--on-dark-soft);">Tap cover &amp; scroll inside</span>
+            <a id="detailFullLink" target="_blank" style="color:var(--gold-foil);text-decoration:underline;">Open full screen ↗</a>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <span class="pill-tag" id="dBadge"></span>
+            <span class="pill-tag film" id="dCat"></span>
+          </div>
+          <h2 id="dTitle" style="font-size:34px;font-weight:400;color:#fff;margin-bottom:6px;"></h2>
+          <div id="dAnim" style="color:var(--gold-foil);font-size:13px;margin-bottom:10px;"></div>
+          <p id="dDesc" style="color:var(--on-dark-soft);font-size:14.5px;margin-bottom:16px;"></p>
+
+          <div style="font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-hi);">Choose Package</div>
+          <div class="pkg-options" id="dPkgOptions"></div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+            <a id="dMakeLink" href="make.html" class="btn-wa" style="flex:1;padding:13px 18px;font-weight:600;justify-content:center;">Try Your Names &amp; Send on WhatsApp →</a>
+          </div>
+
+          <div class="meta-table" id="dMetaTable"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/templates.js?v=17"></script>
+  <script>
+    const generalWa = window.buildWhatsAppUrl('Assalamu Alaikum / Namaste! I would like to enquire about Pathan Invitations.');
+    document.getElementById('footerWaBtn').href = generalWa;
+    document.getElementById('floatingWaBtn').href = generalWa;
+    document.getElementById('drawerWa').href = generalWa;
+    function closeDrawer() { document.getElementById('mobileDrawer').classList.remove('open'); }
+
+    // 1. Site Background Wedding Song Player
+    function toggleSiteMusic() {
+      const audio = document.getElementById('siteSong');
+      const btn = document.getElementById('floatingMusicBtn');
+      const txt = document.getElementById('musicBtnText');
+      if (audio.paused) {
+        audio.volume = 0.65;
+        audio.play().then(() => { btn.classList.add('playing'); txt.textContent = 'Playing Song ♪'; }).catch(() => {});
+      } else {
+        audio.pause();
+        btn.classList.remove('playing');
+        txt.textContent = 'Play Wedding Song ♪';
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      const audio = document.getElementById('siteSong');
+      if (document.hidden && audio && !audio.paused) {
+        audio.pause();
+        document.getElementById('floatingMusicBtn').classList.remove('playing');
+        document.getElementById('musicBtnText').textContent = 'Play Wedding Song ♪';
+      }
+    });
+
+    // 2. Painterly Cherry-Blossom Corner Boughs on Canvas (Organic Branches + 5-Petal Gradient Flowers)
+    (function paintCornerBoughs() {
+      function drawSpray(canvas) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        function drawBranch(x0, y0, cx, cy, x1, y1, w0, w1) {
+          const steps = 26;
+          for (let i = 0; i < steps; i++) {
+            const t = i / steps, nt = (i + 1) / steps;
+            const px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+            const py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+            const nx = (1 - nt) * (1 - nt) * x0 + 2 * (1 - nt) * nt * cx + nt * nt * x1;
+            const ny = (1 - nt) * (1 - nt) * y0 + 2 * (1 - nt) * nt * cy + nt * nt * y1;
+            ctx.strokeStyle = i % 3 === 0 ? '#5c3b54' : '#43283d';
+            ctx.lineWidth = w0 + (w1 - w0) * t;
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke();
+          }
+        }
+
+        function drawBlossom(bx, by, scale, rot) {
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(rot);
+          for (let p = 0; p < 5; p++) {
+            ctx.save();
+            ctx.rotate((p * Math.PI * 2) / 5);
+            const grad = ctx.createRadialGradient(0, -10 * scale, 2, 0, -14 * scale, 18 * scale);
+            grad.addColorStop(0, '#fff4f8');
+            grad.addColorStop(0.55, '#f6c3d5');
+            grad.addColorStop(1, '#d18ca8');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, -2 * scale);
+            ctx.bezierCurveTo(-11 * scale, -8 * scale, -10 * scale, -22 * scale, -2 * scale, -23 * scale);
+            ctx.lineTo(0, -20 * scale);
+            ctx.lineTo(2 * scale, -23 * scale);
+            ctx.bezierCurveTo(10 * scale, -22 * scale, 11 * scale, -8 * scale, 0, -2 * scale);
+            ctx.fill();
+            ctx.restore();
+          }
+          // Golden stamens
+          for (let s = 0; s < 8; s++) {
+            const ang = (s * Math.PI * 2) / 8;
+            ctx.strokeStyle = 'rgba(232, 199, 147, 0.85)';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(ang) * 7 * scale, Math.sin(ang) * 7 * scale);
+            ctx.stroke();
+            ctx.fillStyle = '#f8dea9';
+            ctx.beginPath();
+            ctx.arc(Math.cos(ang) * 7.5 * scale, Math.sin(ang) * 7.5 * scale, 1.4 * scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#a3486e';
+          ctx.beginPath(); ctx.arc(0, 0, 2.8 * scale, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        function drawBud(bx, by, rot) {
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(rot);
+          ctx.fillStyle = '#e7a4be';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 5, 8.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        drawBranch(-12, 16, 130, 56, 360, 148, 8.5, 2.2);
+        drawBranch(88, 52, 150, 28, 250, 32, 4.2, 1.4);
+        drawBranch(175, 92, 224, 134, 275, 196, 3.8, 1.3);
+        drawBranch(252, 118, 290, 88, 344, 72, 2.8, 1.2);
+
+        const blooms = [
+          [72, 46, 0.92, 0.2], [116, 62, 1.1, 0.6], [164, 30, 0.86, 1.1],
+          [214, 32, 0.72, 0.4], [192, 98, 1.16, 0.9], [244, 152, 0.96, 1.4],
+          [268, 190, 0.76, 0.3], [298, 122, 1.05, 0.7], [344, 144, 0.85, 1.2],
+          [328, 76, 0.74, 0.5]
+        ];
+        blooms.forEach(([x, y, s, r]) => drawBlossom(x, y, s, r));
+        [[140, 22, -0.4], [228, 118, 0.6], [368, 150, 0.3], [278, 206, 0.9]].forEach(([x, y, r]) => drawBud(x, y, r));
+      }
+      drawSpray(document.getElementById('boughL'));
+      drawSpray(document.getElementById('boughR'));
+    })();
+
+    // 3. HTML5 Canvas Falling Cherry Blossoms (pauses on hidden tab / reduced motion)
+    (function initPetalCanvas() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('petalCanvas');
+      const ctx = c.getContext('2d');
+      let W, H, rafId = 0;
+      function resize() { W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      const colors = ['247,213,223', '242,190,208', '255,235,241', '232,199,147'];
+      const petals = Array.from({ length: 24 }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 4.5 + Math.random() * 5, vx: 0.28 + Math.random() * 0.5, vy: 0.52 + Math.random() * 0.8,
+        ang: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.03,
+        wobble: Math.random() * Math.PI * 2,
+        alpha: 0.22 + Math.random() * 0.4,
+        rgb: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      function loop() {
+        if (document.hidden) { rafId = 0; return; }
+        ctx.clearRect(0, 0, W, H);
+        for (const p of petals) {
+          p.wobble += 0.025;
+          p.x += p.vx + Math.sin(p.wobble) * 0.52;
+          p.y += p.vy;
+          p.ang += p.spin;
+          if (p.y > H + 24) { p.y = -24; p.x = Math.random() * W; }
+          if (p.x > W + 24) p.x = -24;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.ang);
+          ctx.scale(1, 0.65 + Math.abs(Math.sin(p.wobble)) * 0.35);
+          ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.r);
+          ctx.bezierCurveTo(p.r * 1.15, -p.r * 0.7, p.r * 1.15, p.r * 0.9, 0, p.r);
+          ctx.bezierCurveTo(-p.r * 1.15, p.r * 0.9, -p.r * 1.15, -p.r * 0.7, 0, -p.r);
+          ctx.fill();
+          ctx.restore();
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !rafId) loop(); });
+      loop();
+    })();
+
+    // 4. Hero 3D Auto-Cycling Phone Trio (Alternates Door Cover & Open Scene smoothly)
+    const heroTrioIds = ['darbar', 'shubhvivah', 'mangalashtak'];
+    let heroCenterIdx = 1;
+    let heroShowDoors = false;
+    const heroProw = document.getElementById('heroProw');
+    heroTrioIds.forEach((id, i) => {
+      const t = window.PATHAN_TEMPLATES.find(x => x.id === id);
+      const doorImg = (t.slides && t.slides.doors) || (t.slides && t.slides.venue) || t.img;
+      const el = document.createElement('div');
+      el.className = 'hphone';
+      el.dataset.idx = i;
+      el.innerHTML = `
+        <div class="hphone-scr">
+          <div class="hphone-bg open" style="background-image:url('${t.img}')"></div>
+          <div class="hphone-bg doors" style="background-image:url('${doorImg}')"></div>
+          <div class="isl"></div>
+          <div class="arch-frame">
+            <div class="arch-script">${t.category === 'Nikah / Muslim' ? 'Bismillah · Wedding Invitation' : 'With Blessings · Shubh Vivah'}</div>
+            <div class="arch-couple">${t.partnerA}<span>&amp;</span>${t.partnerB}</div>
+            <div class="arch-date">${t.dateDisplay}</div>
+            <div class="arch-cta">Tap to unfold</div>
+          </div>
+          <div class="phone-label"><span>${t.name}</span><span>${t.badge}</span></div>
+        </div>`;
+      el.onclick = () => {
+        if (heroCenterIdx === i) openDetail(t.id);
+        else { heroCenterIdx = i; positionHeroPhones(); }
+      };
+      heroProw.appendChild(el);
+    });
+    function positionHeroPhones() {
+      const phones = heroProw.querySelectorAll('.hphone');
+      phones.forEach((el, i) => {
+        el.classList.remove('ht-c', 'ht-l', 'ht-r');
+        if (i === heroCenterIdx) el.classList.add('ht-c');
+        else if (i === (heroCenterIdx + 2) % 3) el.classList.add('ht-l');
+        else el.classList.add('ht-r');
+      });
+    }
+    positionHeroPhones();
+    setInterval(() => {
+      heroShowDoors = !heroShowDoors;
+      heroProw.querySelectorAll('.hphone').forEach(p => p.classList.toggle('is-doors', heroShowDoors && p.classList.contains('ht-c')));
+    }, 3400);
+    setInterval(() => { heroCenterIdx = (heroCenterIdx + 1) % 3; positionHeroPhones(); }, 5800);
+
+    // 5. Studio CSS 3D Hinged Gatefold & Wax-Seal Unfold + Lottie Spark Burst
+    let unfoldIdx = 0;
+    let unfoldLottie = null;
+    if (typeof lottie !== 'undefined') {
+      unfoldLottie = lottie.loadAnimation({
+        container: document.getElementById('unfoldLottieBurst'),
+        renderer: 'svg', loop: false, autoplay: false,
+        path: '/assets/lottie/gold-burst.json'
+      });
+    }
+
+    function setUnfold(idx) {
+      unfoldIdx = idx;
+      const rig = document.getElementById('folioRig');
+      rig.classList.remove('st-1', 'st-2');
+      if (idx === 1) {
+        rig.classList.add('st-1');
+        if (unfoldLottie) { unfoldLottie.stop(); unfoldLottie.play(); }
+      } else if (idx === 2) {
+        rig.classList.add('st-2');
+      }
+      const fl = document.getElementById('fdFloor');
+      fl.style.width = idx === 0 ? '42%' : idx === 1 ? '62%' : '82%';
+      fl.style.opacity = idx === 0 ? '0.6' : idx === 1 ? '0.8' : '0.96';
+      document.getElementById('unfoldBtn').textContent = idx === 0 ? 'Unfold it →' : idx === 1 ? 'Open all 3 panels →' : 'Fold it back ↺';
+      document.querySelectorAll('.unfold-step').forEach((el, i) => el.classList.toggle('active', i === idx));
+    }
+    function nextUnfold() { setUnfold((unfoldIdx + 1) % 3); }
+
+    (function initFolioTilt() {
+      const vp = document.getElementById('folioViewport');
+      const rig = document.getElementById('folioRig');
+      if (!vp || !rig) return;
+      vp.addEventListener('pointermove', e => {
+        const r = vp.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        rig.style.setProperty('--rx', ((0.5 - y) * 16).toFixed(2) + 'deg');
+        rig.style.setProperty('--ry', ((x - 0.5) * 20).toFixed(2) + 'deg');
+        rig.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        rig.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      vp.addEventListener('pointerleave', () => {
+        rig.style.setProperty('--rx', '5deg');
+        rig.style.setProperty('--ry', '-8deg');
+        rig.style.setProperty('--gx', '50%');
+        rig.style.setProperty('--gy', '40%');
+      });
+    })();
+
+    // 6. Interactive 3D Cylinder Design Dial (All 12 Templates)
+    (function init3DDial() {
+      const ring = document.getElementById('htRing');
+      const cyl = document.getElementById('rgCylinder');
+      const list = window.PATHAN_TEMPLATES;
+      const stepDeg = 360 / list.length;
+      const radius = 560;
+      let rotY = 0;
+      let dragging = false, startX = 0, startRot = 0, moved = false;
+
+      cyl.innerHTML = list.map((t, i) => `
+        <button class="rc" data-id="${t.id}" style="background-image:url('${t.img}');transform:rotateY(${i * stepDeg}deg) translateZ(${radius}px);">
+          <div class="rc-info">
+            <strong>${t.name}</strong>
+            <span>${t.revealLabel}</span>
+          </div>
+        </button>
+      `).join('');
+
+      const rcCards = Array.from(cyl.querySelectorAll('.rc'));
+      function applyRot() {
+        cyl.style.transform = `translateZ(-${radius}px) rotateX(-7deg) rotateY(${rotY}deg)`;
+        rcCards.forEach((el, i) => {
+          const deg = ((i * stepDeg + rotY) % 360 + 540) % 360 - 180;
+          const absD = Math.abs(deg);
+          const bright = Math.max(0.42, 1.06 - (absD / 180) * 0.72);
+          const sat = Math.max(0.62, 1.08 - (absD / 180) * 0.5);
+          el.style.filter = `brightness(${bright.toFixed(2)}) saturate(${sat.toFixed(2)})`;
+        });
+      }
+      applyRot();
+
+      cyl.querySelectorAll('.rc').forEach(btn => {
+        btn.addEventListener('click', () => { if (!moved) openDetail(btn.dataset.id); });
+      });
+
+      ring.addEventListener('pointerdown', e => {
+        dragging = true; moved = false; startX = e.clientX; startRot = rotY;
+        ring.classList.add('drag');
+      });
+      window.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) moved = true;
+        rotY = startRot + dx * 0.28;
+        applyRot();
+      });
+      window.addEventListener('pointerup', () => { dragging = false; ring.classList.remove('drag'); });
+      ring.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+          e.preventDefault();
+          rotY -= (e.deltaX || e.deltaY) * 0.12;
+          applyRot();
+        }
+      }, { passive: false });
+
+      let dialVisible = true, dialRaf = 0;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => {
+          dialVisible = es[0].isIntersecting;
+          if (dialVisible && !dialRaf) idleSpin();
+        }, { threshold: 0.05 }).observe(ring);
+      }
+      function idleSpin() {
+        if (!dialVisible || document.hidden) { dialRaf = 0; return; }
+        if (!dragging) { rotY -= 0.08; applyRot(); }
+        dialRaf = requestAnimationFrame(idleSpin);
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && dialVisible && !dialRaf) idleSpin(); });
+      idleSpin();
+    })();
+
+    // 7. 12-Template Catalog Filtering & Sorting
+    const categories = ['All', 'Nikah / Muslim', 'Hindu / Marathi', 'Modern Luxury', 'Birthday'];
+    let activeCat = 'All';
+    function renderFilters() {
+      document.getElementById('filterList').innerHTML = categories.map(cat => {
+        const count = cat === 'All' ? window.PATHAN_TEMPLATES.length : window.PATHAN_TEMPLATES.filter(t => t.category === cat).length;
+        return `<button class="filter-btn ${activeCat === cat ? 'active' : ''}" onclick="setCat('${cat}')"><span>${cat}</span><span>${count}</span></button>`;
+      }).join('');
+    }
+    function setCat(cat) { activeCat = cat; renderFilters(); renderCatalog(); }
+    function renderCatalog() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+      let list = window.PATHAN_TEMPLATES.filter(t => {
+        const mCat = activeCat === 'All' || t.category === activeCat;
+        const mQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+        return mCat && mQ;
+      });
+      if (sortBy === 'new') list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+      else list.sort((a, b) => a.featuredRank - b.featuredRank);
+
+      document.getElementById('catalogGrid').innerHTML = list.map(t => {
+        const backArt = (t.slides && (t.slides.doors || t.slides.venue)) || t.img;
+        return `
+        <div class="card">
+          <div class="card-visual" onclick="openDetail('${t.id}')">
+            <div class="card-bg-blur" style="background-image:url('${t.img}')"></div>
+            <div class="card-badges">
+              <span class="pill-tag">${t.badge}</span>
+              ${t.film ? '<span class="pill-tag film">3D REVEAL</span>' : ''}
+            </div>
+            <div class="mini-phones">
+              <div class="mini-phone back" style="background-image:linear-gradient(180deg, rgba(16,8,14,0.28), rgba(16,8,14,0.62)), url('${backArt}')">
+                <div class="wax-seal" style="width:28px;height:28px;font-size:9px;margin-bottom:6px;">PI</div>
+                <div class="mini-sub">CLOSED COVER</div>
+              </div>
+              <div class="mini-phone front" style="background-image:linear-gradient(180deg, rgba(16,8,14,0.14), rgba(16,8,14,0.68)), url('${t.img}')">
+                <div class="mini-names">${t.category === 'Birthday' ? t.partnerA : `${t.partnerA} &amp; ${t.partnerB}`}</div>
+                <div class="mini-sub">${t.dateDisplay}</div>
+              </div>
+            </div>
+            <button class="demo-overlay-btn">▶ Live demo</button>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <div class="card-title">${t.name}</div>
+              <div class="card-price"><s>${t.oldPrice}</s>${t.price}</div>
+            </div>
+            <div class="card-anim-tag">✦ ${t.revealLabel}</div>
+            <p class="card-desc">${t.desc}</p>
+            <div class="card-actions">
+              <a class="card-btn outline" href="make.html?id=${t.id}">Try your names</a>
+              <button class="card-btn solid" onclick="openDetail('${t.id}')">Watch demo</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // 8. Fanned 5-Card Testimonials Carousel
+    const reviews = [
+      { who: 'Farhan & Ayesha · Mumbai', tpl: 'Darbar Royal · 3 Functions', text: '"Every relative called asking who made our Darbar Royal invite! My grandparents loved switching it to Urdu with one tap."' },
+      { who: 'Pratik & Snehal · Pune', tpl: 'Mangalashtak · 3 Functions', text: '"Mangalashtak looked so authentic in Marathi & English! Sharing one clean short link for Haldi, Lagna & Reception was effortless."' },
+      { who: 'Rohan & Ananya · Jaipur', tpl: 'Utsav Bagh · 2 Functions', text: '"We shifted our Sangeet time by an hour and Pathan Invitations updated the live link in 5 minutes. Worth every rupee!"' },
+      { who: 'Vihaan & Myra · Udaipur', tpl: 'Hans Royale · 3 Functions', text: '"The moonlit lake mist animation and music made our guests feel like they opened a royal palace invitation."' },
+      { who: 'Ayaan & Fatima · Hyderabad', tpl: 'Noor-e-Nikah · 3 Functions', text: '"Everyone loved the starry veil opening and instant Google Maps button for Taj Falaknuma Palace."' }
+    ];
+    let fanIdx = 0;
+    function renderFan() {
+      const stage = document.getElementById('fanStage');
+      stage.innerHTML = reviews.map((r, i) => {
+        const diff = (i - fanIdx + reviews.length) % reviews.length;
+        const pos = diff === 0 ? 'pos-0' : diff === 1 ? 'pos-r1' : diff === 2 ? 'pos-r2' : diff === 3 ? 'pos-l2' : 'pos-l1';
+        return `
+          <div class="fan-card ${pos}" onclick="fanIdx=${i};renderFan()">
+            <div class="fan-head"><strong>${r.who}</strong><span style="color:var(--gold-foil)">★★★★★</span></div>
+            <div class="fan-bubble">${r.text}</div>
+            <div class="fan-foot"><span>${r.tpl}</span><span>Verified Order</span></div>
+          </div>`;
+      }).join('');
+    }
+    function shiftFan(dir) { fanIdx = (fanIdx + dir + reviews.length) % reviews.length; renderFan(); }
+    renderFan();
+
+    // 9. Two-Layer Cursor-Tilt + 3D Flip FAQ Cards
+    const faqs = [
+      ['How do guests open my invitation?', 'Forward your clean short link (/i/your-names) on WhatsApp. It opens instantly in Chrome or Safari on any phone — no app needed.'],
+      ['Can we have English + Hindi / Marathi / Urdu?', 'Yes! Every invite includes a 1-tap language switcher so elders and friends read comfortably in English, हिन्दी, मराठी, or اردو.'],
+      ['What if a venue or timing changes later?', 'Message us on WhatsApp (+91 70394 69780) and we update your live link immediately — guests always see the latest details.'],
+      ['How does pricing work for multiple functions?', '₹499 for 1 function, ₹899 for 2 functions, and ₹1,499 for all 3 functions combined inside one shareable link.'],
+      ['Can we add our own favourite wedding song?', 'Yes! Every invite plays music on open with a clean mute/unmute toggle — send us your preferred song on WhatsApp.'],
+      ['How fast is delivery &amp; how do I confirm?', 'Try your names free on the website and click Send on WhatsApp (+91 70394 69780). We confirm your order personally on WhatsApp and unlock your clean short link!']
+    ];
+    const faqGrid = document.getElementById('faqGrid');
+    faqGrid.innerHTML = faqs.map(([q, a], i) => `
+      <div class="faq-card" onclick="this.classList.toggle('flipped')">
+        <div class="faq-tilt">
+          <div class="faq-inner">
+            <div class="faq-face faq-front">
+              <div class="faq-num">0${i + 1}</div>
+              <h4>${q}</h4>
+              <span>Tap to flip →</span>
+            </div>
+            <div class="faq-face faq-back">${a}</div>
+          </div>
+        </div>
+      </div>`).join('');
+
+    faqGrid.querySelectorAll('.faq-card').forEach(card => {
+      const tilt = card.querySelector('.faq-tilt');
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        tilt.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(1) + 'deg');
+        tilt.style.setProperty('--ry', ((x - 0.5) * 14).toFixed(1) + 'deg');
+        tilt.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        tilt.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        tilt.style.setProperty('--gl', '1');
+      });
+      card.addEventListener('pointerleave', () => {
+        tilt.style.setProperty('--rx', '0deg');
+        tilt.style.setProperty('--ry', '0deg');
+        tilt.style.setProperty('--gl', '0');
+      });
+    });
+
+    // 10. Footer Interactive 3D Dotted Globe
+    (function init3DGlobe() {
+      const canvas = document.getElementById('globeCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height, R = 136;
+      const pts = [];
+      for (let lat = -75; lat <= 75; lat += 12) {
+        const radLat = lat * Math.PI / 180;
+        const count = Math.max(6, Math.round(32 * Math.cos(radLat)));
+        for (let i = 0; i < count; i++) {
+          const lon = (i / count) * Math.PI * 2;
+          pts.push({
+            x: Math.cos(radLat) * Math.cos(lon),
+            y: Math.sin(radLat),
+            z: Math.cos(radLat) * Math.sin(lon)
+          });
+        }
+      }
+      const inLat = 20 * Math.PI / 180, inLon = 78 * Math.PI / 180;
+      const indiaPin = { x: Math.cos(inLat) * Math.cos(inLon), y: -Math.sin(inLat), z: Math.cos(inLat) * Math.sin(inLon) };
+
+      let rot = -1.1, dragging = false, lastX = 0, globeVisible = true, globeRaf = 0;
+      canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+      window.addEventListener('pointermove', e => { if (dragging) { rot += (e.clientX - lastX) * 0.012; lastX = e.clientX; } });
+      window.addEventListener('pointerup', () => { dragging = false; });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => {
+          globeVisible = es[0].isIntersecting;
+          if (globeVisible && !globeRaf) draw();
+        }, { threshold: 0.05 }).observe(canvas);
+      }
+
+      function draw() {
+        if (!globeVisible || document.hidden) { globeRaf = 0; return; }
+        ctx.clearRect(0, 0, W, H);
+        if (!dragging) rot += 0.0055;
+        ctx.beginPath();
+        ctx.arc(W / 2, H / 2, R, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(247, 213, 223, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const cosR = Math.cos(rot), sinR = Math.sin(rot);
+        for (const p of pts) {
+          const x = p.x * cosR - p.z * sinR;
+          const z = p.x * sinR + p.z * cosR;
+          if (z > -0.15) {
+            const alpha = Math.max(0.12, (z + 0.2) * 0.72);
+            ctx.fillStyle = `rgba(243, 208, 220, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(W / 2 + x * R, H / 2 + p.y * R, z > 0.5 ? 2.4 : 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        const px = indiaPin.x * cosR - indiaPin.z * sinR;
+        const pz = indiaPin.x * sinR + indiaPin.z * cosR;
+        if (pz > 0) {
+          const sx = W / 2 + px * R, sy = H / 2 + indiaPin.y * R;
+          ctx.beginPath(); ctx.arc(sx, sy, 11, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(232, 199, 147, 0.65)'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#fff3dc'; ctx.fill();
+          ctx.fillStyle = '#fff3dc'; ctx.font = '600 18px Inter, sans-serif'; ctx.fillText('INDIA', sx + 14, sy + 6);
+        }
+        globeRaf = requestAnimationFrame(draw);
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && globeVisible && !globeRaf) draw(); });
+      draw();
+    })();
+
+    // Detail Modal
+    let detailTpl = window.PATHAN_TEMPLATES[0];
+    let detailPkg = window.PATHAN_CONFIG.packages[0];
+    function openDetail(id) {
+      const siteAudio = document.getElementById('siteSong');
+      if (siteAudio && !siteAudio.paused) {
+        siteAudio.pause();
+        document.getElementById('floatingMusicBtn').classList.remove('playing');
+        document.getElementById('musicBtnText').textContent = 'Play Wedding Song ♪';
+      }
+      detailTpl = window.PATHAN_TEMPLATES.find(t => t.id === id) || window.PATHAN_TEMPLATES[0];
+      detailPkg = window.PATHAN_CONFIG.packages[0];
+      document.getElementById('dBadge').textContent = detailTpl.badge;
+      document.getElementById('dCat').textContent = detailTpl.category;
+      document.getElementById('dTitle').textContent = detailTpl.name;
+      document.getElementById('dAnim').textContent = `✦ ${detailTpl.revealLabel}`;
+      document.getElementById('dDesc').textContent = detailTpl.desc;
+      document.getElementById('detailIframe').src = `invite.html?id=${detailTpl.id}&embed=1`;
+      document.getElementById('detailFullLink').href = `invite.html?id=${detailTpl.id}`;
+      document.getElementById('dMakeLink').href = `make.html?id=${detailTpl.id}`;
+      document.getElementById('dMetaTable').innerHTML = `
+        <div><strong>Made for</strong>${detailTpl.madeFor}</div>
+        <div><strong>Colours</strong>${detailTpl.colours}</div>
+        <div><strong>Languages</strong>English, हिन्दी, मराठी &amp; اردو</div>
+        <div><strong>Delivery</strong>Instant via short /i/ link</div>`;
+      renderDetailPkgs();
+      document.getElementById('detailModal').classList.add('open');
+    }
+    function renderDetailPkgs() {
+      document.getElementById('dPkgOptions').innerHTML = window.PATHAN_CONFIG.packages.map(p => `
+        <button class="pkg-card ${p.id === detailPkg.id ? 'active' : ''}" onclick="setDetailPkg('${p.id}')">
+          <span>${p.short}</span><strong>${p.price}</strong><span><s>${p.oldPrice}</s></span>
+        </button>`).join('');
+    }
+    function setDetailPkg(id) { detailPkg = window.PATHAN_CONFIG.packages.find(p => p.id === id) || window.PATHAN_CONFIG.packages[0]; renderDetailPkgs(); }
+    function closeDetail() { document.getElementById('detailModal').classList.remove('open'); document.getElementById('detailIframe').src = 'about:blank'; }
+
+    renderFilters();
+    renderCatalog();
+
+    // 11. Lenis Silky Smooth Scroll + GSAP ScrollTrigger Reveals
+    if (typeof Lenis !== 'undefined') {
+      const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+      if (typeof ScrollTrigger !== 'undefined') lenis.on('scroll', ScrollTrigger.update);
+      if (typeof gsap !== 'undefined') {
+        gsap.ticker.add(time => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+    }
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero-top > *', { y: 24, opacity: 0, duration: 0.85, stagger: 0.09, ease: 'power3.out' });
+      document.querySelectorAll('.sec-head, .unfold-step, .step-card').forEach(el => {
+        gsap.from(el, {
+          y: 28, opacity: 0, duration: 0.8, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+        });
+      });
+    }
+  </script>
+</body>
+</html>

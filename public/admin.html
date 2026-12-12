@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Order Generator · Pathan Invitations</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-bar {
+      background: linear-gradient(90deg, #3c1e3b, #5c2a46, #3c1e3b);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--cream);
+    }
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      padding: 32px 0 80px;
+      align-items: start;
+    }
+    .panel {
+      background: rgba(41, 28, 51, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+    }
+    .sec-lbl {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-foil);
+      margin: 18px 0 10px;
+    }
+    .sec-lbl:first-child { margin-top: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; color: var(--on-dark-soft); }
+    .field input, .field select {
+      background: var(--esp-0);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold-foil); }
+
+    .fn-card {
+      background: rgba(20, 14, 25, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .fn-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--gold-hi);
+      font-weight: 600;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(31, 122, 77, 0.14);
+      border: 1px solid rgba(31, 122, 77, 0.4);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin: 16px 0;
+    }
+    .output-box {
+      background: var(--esp-0);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--gold-foil);
+      word-break: break-all;
+      margin-bottom: 12px;
+      max-height: 88px;
+      overflow-y: auto;
+    }
+
+    .preview-sticky { position: sticky; top: 82px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .phone-box {
+      width: 340px;
+      max-width: 100%;
+      height: 620px;
+      border-radius: 36px;
+      padding: 10px;
+      background: linear-gradient(155deg, #4b355c, #150e1c);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+    }
+    .phone-box iframe { width: 100%; height: 100%; border: none; border-radius: 26px; background: #140e19; }
+    .toast { font-size: 12.5px; color: #7ae2a9; min-height: 20px; text-align: center; }
+    .orders-wrap { max-width: 1320px; margin: 24px auto 0; padding: 0 24px; }
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(20, 14, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .status-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .status-badge.paid { background: rgba(31, 122, 77, 0.28); color: #7ae2a9; border: 1px solid rgba(122, 226, 169, 0.4); }
+    .status-badge.pending { background: rgba(232, 199, 147, 0.16); color: var(--gold-foil); border: 1px solid rgba(232, 199, 147, 0.4); }
+
+    @media (max-width: 960px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .preview-sticky { position: static; }
+    }
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-bar">
+    🔒 <strong>Pathan Invitations · Private Admin Client Link Generator</strong> — Bookmark this page for yourself to deliver paid 1/2/3-function invites in 10 seconds (₹0 backend, no redeploy needed).
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="monogram">PI</div>
+        <span class="brand-name">Pathan Invitations · Admin</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn-ghost">View Storefront</a>
+        <a href="make.html" class="btn-ghost">Public Customizer</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="orders-wrap">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div class="sec-lbl" style="margin:0 0 4px;">Live Orders &amp; UPI Payment Approval (Netlify Blobs)</div>
+          <p style="font-size:12.5px;color:var(--on-dark-soft);">Verify the customer's UPI payment in your GPay/PhonePe app, then click <strong>Approve &amp; Unlock</strong> to make their short link (`/i/slug`) clean &amp; watermark-free.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="adminPinInput" type="password" placeholder="Admin PIN (if set)" style="background:var(--esp-0);border:1px solid var(--border);border-radius:10px;padding:8px 11px;color:#fff;font-size:12.5px;width:155px;" />
+          <button class="btn-ghost" style="padding:8px 14px;font-size:12.5px;" onclick="loadOrders()">↻ Refresh Orders</button>
+        </div>
+      </div>
+      <div id="ordersList" style="margin-top:12px;font-size:13px;color:var(--on-dark-soft);">Loading orders...</div>
+    </div>
+  </section>
+
+  <main class="wide admin-layout">
+    <div class="panel">
+      <div class="sec-lbl">1. Template &amp; Language</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Card Design</label>
+          <select id="selTpl" onchange="onTemplateChange()"></select>
+        </div>
+        <div class="field">
+          <label>Default Language</label>
+          <select id="selLang" onchange="schedulePreview()">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ur">اردو (Urdu)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sec-lbl">2. Couple, Countdown &amp; Client's RSVP Number</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Partner 1 / Child Name</label>
+          <input id="inpA" type="text" oninput="schedulePreview()" />
+        </div>
+        <div class="field">
+          <label>Partner 2 / Occasion</label>
+          <input id="inpB" type="text" oninput="schedulePreview()" />
+        </div>
+        <div class="field">
+          <label>Countdown Target Date</label>
+          <input id="inpTarget" type="datetime-local" oninput="schedulePreview()" />
+        </div>
+        <div class="field">
+          <label>Client's WhatsApp Number (for guest RSVPs + delivery)</label>
+          <input id="inpClientWa" type="text" placeholder="e.g. 919876543210" oninput="schedulePreview()" />
+        </div>
+        <div class="field full">
+          <label>Custom Family / Parents' Blessing (optional)</label>
+          <input id="inpNote" type="text" placeholder="e.g. Mrs. & Mr. Khan cordially invite you..." oninput="schedulePreview()" />
+        </div>
+      </div>
+
+      <div class="sec-lbl">3. Functions Schedule (1, 2, or 3 Functions)</div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Package Size</label>
+        <select id="selFnCount" onchange="renderFnInputs(); updateOutput();">
+          <option value="1">1 Function (₹499)</option>
+          <option value="2">2 Functions (₹899)</option>
+          <option value="3" selected>3 Functions (₹1,499)</option>
+        </select>
+      </div>
+      <div id="fnInputs"></div>
+
+      <div class="toggle-row">
+        <div>
+          <strong style="color:#fff;font-size:13.5px;">Paid Client Delivery Mode (Clean / No Demo Buttons)</strong>
+          <div style="font-size:11.5px;color:var(--on-dark-soft);">Hides "Order this design" &amp; "Try with your names" bars for the final paid link.</div>
+        </div>
+        <input id="chkPaid" type="checkbox" checked style="width:20px;height:20px;accent-color:#25965e;cursor:pointer;" onchange="updateOutput()" />
+      </div>
+
+      <div class="sec-lbl">4. Generate Clean Short Link (`/i/couple-name`)</div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Custom Short Slug (optional, e.g. armaan-sana)</label>
+        <input id="inpSlug" type="text" placeholder="Leave blank to auto-generate from couple names" />
+      </div>
+      <div class="output-box" id="finalLinkBox"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn-pill" onclick="saveShortLink()">✨ Create Short Link (`/i/...`)</button>
+        <button class="btn-ghost" onclick="copyFinalLink()">📋 Copy Link</button>
+        <a id="sendToClientWa" target="_blank" class="btn-wa" style="flex:1;">💬 Deliver Link on WhatsApp</a>
+        <a id="openClientLink" target="_blank" class="btn-ghost">↗ Test Live</a>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <div class="preview-sticky">
+      <div class="phone-box">
+        <iframe id="previewIframe" title="Client Invite Preview"></iframe>
+      </div>
+      <div style="font-size:12px;color:var(--on-dark-soft);text-align:center;">
+        Live client preview (exact link guests will open)
+      </div>
+    </div>
+  </main>
+
+  <script src="data/templates.js?v=17"></script>
+  <script>
+    const { escapeHtml, encodePayload, decodePayload } = window.PATHAN_UTILS;
+    let fnData = [];
+    let timer = null;
+
+    // Populate template selector
+    const selTpl = document.getElementById('selTpl');
+    selTpl.innerHTML = window.PATHAN_TEMPLATES.map(t => `<option value="${t.id}">${t.name} (${t.category})</option>`).join('');
+
+    function loadTemplateDefaults(id) {
+      const tpl = window.PATHAN_TEMPLATES.find(t => t.id === id) || window.PATHAN_TEMPLATES[0];
+      selTpl.value = tpl.id;
+      document.getElementById('selLang').value = tpl.defaultLang || 'en';
+      document.getElementById('inpA').value = tpl.partnerA;
+      document.getElementById('inpB').value = tpl.partnerB;
+      document.getElementById('inpTarget').value = '2027-02-14T19:30';
+      document.getElementById('inpNote').value = '';
+      fnData = tpl.functions.map(f => ({ t: f.title, d: f.date, tm: f.time, v: f.venue }));
+      renderFnInputs();
+    }
+
+    function onTemplateChange() {
+      loadTemplateDefaults(selTpl.value);
+      updateOutput();
+    }
+
+    function renderFnInputs() {
+      const count = parseInt(document.getElementById('selFnCount').value, 10);
+      while (fnData.length < count) {
+        fnData.push({ t: `Function ${fnData.length + 1}`, d: '15 Feb 2027', tm: '7:30 PM', v: 'Venue, City' });
+      }
+      document.getElementById('fnInputs').innerHTML = fnData.slice(0, count).map((fn, i) => `
+        <div class="fn-card">
+          <div class="fn-card-head"><span>Function ${i + 1}</span></div>
+          <div class="grid-2">
+            <div class="field"><label>Title</label><input value="${escapeHtml(fn.t)}" oninput="fnData[${i}].t=this.value;schedulePreview()" /></div>
+            <div class="field"><label>Date</label><input value="${escapeHtml(fn.d)}" oninput="fnData[${i}].d=this.value;schedulePreview()" /></div>
+            <div class="field"><label>Time</label><input value="${escapeHtml(fn.tm)}" oninput="fnData[${i}].tm=this.value;schedulePreview()" /></div>
+            <div class="field"><label>Venue &amp; City</label><input value="${escapeHtml(fn.v)}" oninput="fnData[${i}].v=this.value;schedulePreview()" /></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildPayload() {
+      const count = parseInt(document.getElementById('selFnCount').value, 10);
+      const activeFns = fnData.slice(0, count);
+      const obj = {
+        id: selTpl.value,
+        a: document.getElementById('inpA').value.trim(),
+        b: document.getElementById('inpB').value.trim(),
+        lang: document.getElementById('selLang').value,
+        date: activeFns[0]?.d || '',
+        time: activeFns[0]?.tm || '',
+        venue: activeFns[0]?.v || '',
+        fns: activeFns,
+        paid: document.getElementById('chkPaid').checked
+      };
+      const note = document.getElementById('inpNote').value.trim();
+      if (note) obj.note = note;
+      const rsvp = document.getElementById('inpClientWa').value.replace(/[^\d]/g, '');
+      if (rsvp) obj.rsvp = rsvp;
+      const targetVal = document.getElementById('inpTarget').value;
+      if (targetVal) obj.target = targetVal + ':00+05:30';
+      return obj;
+    }
+
+    function slugPreview(payload) {
+      const custom = (document.getElementById('inpSlug').value || '').trim();
+      const raw = custom || (payload.b ? `${payload.a}-${payload.b}` : payload.a) || 'couple-invite';
+      return raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 42) || 'invite';
+    }
+
+    function setClientWaHref(phoneDigits, a, b, linkUrl) {
+      const waMsg = `Assalamu Alaikum / Namaste! ✨\nYour digital wedding invitation for *${a} & ${b}* is ready from *Pathan Invitations*:\n\n${linkUrl}\n\nForward this link directly to your family & friends on WhatsApp. Message us anytime if you need any changes!`;
+      document.getElementById('sendToClientWa').href = phoneDigits
+        ? `https://wa.me/${phoneDigits}?text=${encodeURIComponent(waMsg)}`
+        : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+    }
+
+    function updateOutput() {
+      const payload = buildPayload();
+      const encoded = encodePayload(payload);
+      const previewSlug = slugPreview(payload);
+      const cleanShortPreview = new URL(`/i/${previewSlug}`, window.location.href).href;
+
+      document.getElementById('finalLinkBox').textContent = `${cleanShortPreview}  (Click "Create Short Link" to publish)`;
+      document.getElementById('openClientLink').href = `invite.html?data=${encoded}`;
+      document.getElementById('previewIframe').src = `invite.html?data=${encoded}&embed=1&open=1`;
+      setClientWaHref((payload.rsvp || '').replace(/[^\d]/g, ''), payload.a, payload.b, cleanShortPreview);
+    }
+
+    function schedulePreview() {
+      clearTimeout(timer);
+      timer = setTimeout(updateOutput, 350);
+    }
+
+    function copyFinalLink() {
+      const url = document.getElementById('finalLinkBox').textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        const t = document.getElementById('toast');
+        t.textContent = '✓ Final client link copied! Ready to send on WhatsApp.';
+        setTimeout(() => t.textContent = '', 3500);
+      });
+    }
+
+    function getAdminHeaders() {
+      const h = { 'content-type': 'application/json' };
+      const pin = (document.getElementById('adminPinInput').value || '').trim();
+      if (pin) h['x-admin-pin'] = pin;
+      return h;
+    }
+
+    async function saveShortLink() {
+      const payload = buildPayload();
+      const customSlug = (document.getElementById('inpSlug').value || '').trim();
+      if (customSlug) payload.slug = customSlug;
+      const t = document.getElementById('toast');
+      try {
+        const res = await fetch('/api/invites', {
+          method: 'POST',
+          headers: getAdminHeaders(),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('API unavailable');
+        const data = await res.json();
+        const shortUrl = new URL(data.url, window.location.href).href;
+        document.getElementById('finalLinkBox').textContent = shortUrl;
+        document.getElementById('openClientLink').href = data.url;
+        setClientWaHref((payload.rsvp || '').replace(/[^\d]/g, ''), payload.a, payload.b, shortUrl);
+        t.textContent = `✓ Short link created: ${shortUrl}`;
+        loadOrders();
+      } catch (e) {
+        t.textContent = 'ℹ️ Short-link API runs on live Netlify (using fallback link on local preview).';
+      }
+    }
+
+    async function loadOrders() {
+      const box = document.getElementById('ordersList');
+      try {
+        const res = await fetch('/api/invites', { headers: getAdminHeaders() });
+        if (res.status === 401) {
+          box.textContent = '🔒 Enter your Admin PIN above and click Refresh Orders.';
+          return;
+        }
+        if (!res.ok) throw new Error('Not live');
+        const { invites } = await res.json();
+        if (!invites || !invites.length) {
+          box.textContent = 'No orders saved yet. When customers book on /make.html (or you create one below), they appear here.';
+          return;
+        }
+        box.innerHTML = invites.map(inv => {
+          const shortUrl = new URL(`/i/${inv.slug}`, window.location.href).href;
+          return `
+            <div class="order-item">
+              <div>
+                <strong style="color:#fff;">${escapeHtml(inv.a)}${inv.b ? ' &amp; ' + escapeHtml(inv.b) : ''}</strong>
+                <span class="status-badge ${inv.paid ? 'paid' : 'pending'}" style="margin-left:8px;">${inv.paid ? 'PAID · LIVE' : 'PENDING UPI'}</span>
+                <div style="font-size:12px;color:var(--on-dark-soft);margin-top:3px;">
+                  Design: ${escapeHtml(inv.id)} · ${escapeHtml(inv.pkgPrice || '₹499')} ${inv.utr ? `· UTR: <strong style="color:#fff;">${escapeHtml(inv.utr)}</strong>` : ''} · <a href="/i/${encodeURIComponent(inv.slug)}" target="_blank" style="color:var(--gold-foil);text-decoration:underline;">${escapeHtml(shortUrl)}</a>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${inv.paid
+                  ? `<button class="btn-ghost" style="padding:6px 12px;font-size:12px;" onclick="togglePaid('${inv.slug}', false)">Mark Pending</button>`
+                  : `<button class="btn-wa" style="padding:7px 14px;font-size:12px;" onclick="togglePaid('${inv.slug}', true)">✓ Approve Payment &amp; Unlock</button>`
+                }
+                <a class="btn-ghost" style="padding:6px 12px;font-size:12px;" target="_blank" href="/i/${inv.slug}">Open ↗</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        box.textContent = 'Live Netlify Orders Dashboard activates automatically once deployed to Netlify.';
+      }
+    }
+
+    async function togglePaid(slug, paid) {
+      await fetch(`/api/invites/${encodeURIComponent(slug)}`, {
+        method: 'PATCH',
+        headers: getAdminHeaders(),
+        body: JSON.stringify({ paid })
+      });
+      loadOrders();
+    }
+
+    loadOrders();
+
+    // Check if opened from a customer's WhatsApp order (?data=...)
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('data')) {
+      try {
+        const pre = decodePayload(q.get('data'));
+        loadTemplateDefaults(pre.id || 'darbar');
+        if (pre.a) document.getElementById('inpA').value = pre.a;
+        if (pre.b) document.getElementById('inpB').value = pre.b;
+        if (pre.lang) document.getElementById('selLang').value = pre.lang;
+        if (pre.note) document.getElementById('inpNote').value = pre.note;
+        if (pre.rsvp) document.getElementById('inpClientWa').value = pre.rsvp;
+        if (pre.fns && pre.fns.length) {
+          fnData = pre.fns;
+          document.getElementById('selFnCount').value = String(Math.min(3, Math.max(1, pre.fns.length)));
+          renderFnInputs();
+        } else if (pre.date || pre.venue) {
+          fnData[0].d = pre.date || fnData[0].d;
+          fnData[0].tm = pre.time || fnData[0].tm;
+          fnData[0].v = pre.venue || fnData[0].v;
+          renderFnInputs();
+        }
+      } catch (e) {
+        loadTemplateDefaults('darbar');
+      }
+    } else {
+      loadTemplateDefaults('darbar');
+    }
+    updateOutput();
+  </script>
+</body>
+</html>
